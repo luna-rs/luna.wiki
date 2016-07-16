@@ -7,7 +7,7 @@ Table of Contents
   * Event abstraction model
   * PluginManager
   * Hotfixer
-- Writing Scala plugins
+- Writing plugins
   * Learning Scala
-  * Writing concise Scala code
+  * Writing concise code
   * Conventions
