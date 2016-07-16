@@ -1,13 +1,13 @@
 Table of Contents
 
-1. Introduction
-  * Why Scala?
-2. The Internals
+- [Introduction](https://github.com/lare96/luna/wiki)
+  * [Why Scala?](https://github.com/lare96/luna/wiki#why-scala)
+- The Internals
   * The bootstraps
   * Event abstraction model
   * PluginManager
   * Hotfixer
-3. Writing Scala plugins
+- Writing Scala plugins
   * Learning Scala
   * Writing concise Scala code
   * Conventions
