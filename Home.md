@@ -1,1 +1,3 @@
-Welcome to the luna wiki!
+...
+
+# Why Scala?
