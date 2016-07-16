@@ -25,7 +25,7 @@ val array = Array(1, 2, 3, 4, 5)
 }
 ```
 
-The ">>" you see is short form for "intercept" and is actually us invoking a method from the `bootstrap.scala` (which is why `bootstrap.scala` has to be interpreted first, all plugins depend on it). When Scala plugins are evaluated, all ">>" and ">>@" method invocations are converted to `EventListener` and added to a `EventListenerPipeline` by `bootstrap.scala`.
+The ">>" you see is short form for "intercept" and is actually us invoking a method from `bootstrap.scala`. When Scala plugins are evaluated, all ">>" and ">>@" method invocations are converted to `EventListener`s and added to `EventListenerPipeline`s by `bootstrap.scala`.
 
 ## Event model
 To be brief, the event model allows us to send out various events that can be intercepted by Scala code.
