@@ -1,82 +1,71 @@
-Writing Scala plugins is quick and easy once you get the hang of things. Before you start writing, it's important to understand a few vital things though.
+Scala is a very powerful language, and learning it has many benefits even outside of this project.
 
-Learning Scala
-----------------
+## Learning Scala
 There are tons of resources that you can use to learn basic Scala, some good ones being
 
-(links)
+- http://www.scala-lang.org/docu/files/ScalaTutorial.pdf
+- http://www.tutorialspoint.com/scala/scala_variables.htm
+- http://tutorials.jenkov.com/scala/overview.html
 
-Writing concise code
------------------------------------------------------
-Before writing any Scala code, you should take a long look at "bootstrap.scala" in order to see what is available to you. This can drastically change your code.
+Also REPLs that you can use to play around
 
-ex.
+- https://ideone.com/
+- http://www.tryscala.com/
+- http://www.scala-repl.org/
 
-// Using Scala normally (without taking advantage of bootstrap.scala)
-val array = Array(1, 2, 3, 4, 5, 6, 7, 8)
+## Writing concise code
+It's no secret that Java is a verbose language. When integrating with Java code in Scala, its inevitable that some of it trickles in. Various low and high level functions such as aliasing, monkey patching, and implicit conversions are used within `bootstrap.scala` in order to combat this.
+
+For example, `test_plugin.scala` without using `bootstrap.scala` to its fullest
+
+```scala
+val items = Vector(
+  new Item(554, 1000),
+  new Item(4151),
+  new Item(257, 100),
+  new Item(995, 500)
+)
   
 world.schedule(new Task(false, 20) {
-  override protected def execute() = {
-    val randomNumber = array((ThreadLocalRandom.current.nextDouble * array.length).toInt)
-    plr.queue(new GameChatboxMessageWriter(s"Your random number from the array is $randomNumber!"))
-  
-    if(plr.getRights.equalOrGreater(PlayerRights.MODERATOR)) {
-      plr.queue(new InfoMessageWriter("You are a moderator."))
+  override protected def execute(): Unit = {
+    if(plr.getRights.equalOrGreater(PlayerRights.ADMINISTRATOR)) {
+      plr.queue(new GameChatboxMessageWriter("You are too high of a rank to receive random items."))
+    } else {
+      val randomItem = items((ThreadLocalRandom.current.nextDouble * array.length).toInt)
+      plr.getInventory.add(randomItem)
+      plr.queue(new GameChatboxMessageWriter("You have received a random item from the array."))
     }
     cancel()
-  })
-}
+})
+```
 
-// Using Scala as an embedded DSL (taking advantage of bootstrap.scala)
-val array = Array(1, 2, 3, 4, 5, 6, 7, 8)
-  
+vs. the exact same code, utilising `bootstrap.scala`
+
+```scala
+val items = Vector(
+  new Item(554, 1000),
+  new Item(4151),
+  new Item(257, 100),
+  new Item(995, 500)
+)
+
 world.scheduleOnce(20) {
-  plr.sendMessage(s"Your random number from the array is ${array.randomElement}!")
-  
-  if(plr.rights >=@ RIGHTS_MOD) {
-    plr.sendMessage("You are a moderator")
+  if(plr.rights >=@ RIGHTS_ADMIN) {
+    plr.sendMessage("You are too high of a rank to receive random items.")
+  } else {
+    plr.inventory.add(items.randomElement)
+    plr.sendMessage("You have received a random item from the array.")
   }
 }
+```
+Both are syntactically valid and do the exact same thing, but the second is much unarguably much nicer.
 
-This was done through what I call "aliasing," which is basically just making code more concise through functions...
+## Conventions
+Aside from existing Scala conventions, within Luna the Scala code follows a small additional set of conventions.
 
-// code snippet from bootstrap.scala
-@inline val RIGHTS_PLAYER = PlayerRights.PLAYER
-@inline val RIGHTS_MOD = PlayerRights.MODERATOR
-@inline val RIGHTS_ADMIN = PlayerRights.ADMINISTRATOR
-@inline val RIGHTS_DEV = PlayerRights.DEVELOPER
+- all constants (final fields outside of functions) must be named in UPPER_UNDERSCORE_CASE
+- ">>"/">>@" invocations should always be the last thing in a plugin file
+- two newlines should be made between each section of a plugin file (imports, * two newlines *, classes, * two newlines *, fields, etc.) 
+- all plugin file names should be lower_underscore_case and must end with .scala
 
-
-And monkey patching, which is adding functions to existing "closed" classes
-
-// code snippet from bootstrap.scala
-implicit class PlayerRightsImplicits(rights: PlayerRights) {
-  // We use '@' to distinguish from the 'normal' operators, but they mean the same thing.
-  def <=@(other: PlayerRights) = rights.equalOrLess(other)
-  def >=@(other: PlayerRights) = rights.equalOrGreater(other)
-  def >@(other: PlayerRights) = rights.greater(other)
-  def <@(other: PlayerRights) = rights.less(other)
-  def ==@(other: PlayerRights) = rights.equal(other)
-}
-
-Conventions
--------------
-Aside from the existing Scala conventions, the Luna implementation of Scala follows its own strict (small) set of conventions, some of which override the Scala conventions 
-
-- all constants must be in UPPER_UNDERSCORE_CASE
-- fields then classes then methods then ">>"/">>@" in that specific order (does not apply to dependencies)
-  - two indentations between EACH section
-  -> code
-    // Correct!
-    val SOME_FIELD = Vector(1, 2, 3, 4, 5)
-	
-	
-	class SomeClass(val arrayList: Vector[Int])
-	
-	
-	def someMethod(someClass: SomeClass) = someClass.arrayList.foreach(printlnt)
-	
-	
-	>>[SomeEvent] { (msg, plr) => someMethod(new SomeClass(SOME_FIELD)) }
-  <- code
-- all Scala plugin file names must be lower_underscore_case
+These conventions can be broken in Scala dependency plugins (ie. anything similar to `bootstrap.scala`) if necessary.
