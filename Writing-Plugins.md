@@ -67,5 +67,6 @@ Aside from existing Scala conventions, within Luna the Scala code follows a smal
 - ">>"/">>@" invocations should always be the last thing in a plugin file
 - two newlines should be made between each section of a plugin file (imports, * two newlines *, classes, * two newlines *, fields, etc.) 
 - all plugin file names should be lower_underscore_case and must end with .scala
+- all documentation should begin with /* and end with */
 
 These conventions can be broken in Scala dependency plugins (ie. anything similar to `bootstrap.scala`) if necessary.
