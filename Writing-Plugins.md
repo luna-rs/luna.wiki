@@ -19,43 +19,57 @@ It's no secret that Java is a verbose language. When integrating with Java code 
 For example, `test_plugin.scala` without using `bootstrap.scala` to its fullest
 
 ```scala
-val items = Vector(
+private val ITEMS = Vector(
   new Item(554, 1000),
   new Item(4151),
   new Item(257, 100),
   new Item(995, 500)
 )
+
+private val FILE = File("./data/received_items.txt")
   
+
 world.schedule(new Task(false, 20) {
   override protected def execute(): Unit = {
     if(plr.getRights.equalOrGreater(PlayerRights.ADMINISTRATOR)) {
       plr.queue(new GameChatboxMessageWriter("You are too high of a rank to receive random items."))
     } else {
-      val randomItem = items((ThreadLocalRandom.current.nextDouble * array.length).toInt)
+      val randomItem = ITEMS((ThreadLocalRandom.current.nextDouble * array.length).toInt)
       plr.getInventory.add(randomItem)
       plr.queue(new GameChatboxMessageWriter("You have received a random item from the array."))
     }
     cancel()
+})
+
+service.submit(new Runnable {
+  override def run = FILE.appendAll(System.lineSeparator, plr.getSession.getHostAddress)
 })
 ```
 
 vs. the exact same code, utilising `bootstrap.scala`
 
 ```scala
-val items = Vector(
+private val ITEMS = Vector(
   new Item(554, 1000),
   new Item(4151),
   new Item(257, 100),
   new Item(995, 500)
 )
 
+private val FILE = File("./data/received_items.txt")
+
+
 world.scheduleOnce(20) {
   if(plr.rights >=@ RIGHTS_ADMIN) {
     plr.sendMessage("You are too high of a rank to receive random items.")
   } else {
-    plr.inventory.add(items.randomElement)
+    plr.inventory.add(ITEMS.randomElement)
     plr.sendMessage("You have received a random item from the array.")
   }
+}
+
+async {
+  FILE.appendAll(System.lineSeparator, plr.address)
 }
 ```
 Both are syntactically valid and do the exact same thing, but the second is much unarguably much nicer.
