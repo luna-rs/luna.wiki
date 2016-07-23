@@ -16,12 +16,15 @@ The Scala implementation (`bootstrap.scala`) is a lot more complicated. It is **
 
 Take for example, this plugin: `test_plugin.scala`
 ```scala
-val array = Array(1, 2, 3, 4, 5)
+val ARRAY = Array(1, 2, 3, 4, 5)
 
 >>[PickupItemEvent] { (msg, plr) =>
-  log(s"Lets count to five: ${array.mkString(", ")}") // "Lets count to five: 1, 2, 3, 4, 5"
 
-  log(s"Lets count backwards now: ${array.reverse.mkString(", ")}") // "Lets count backwards now: 5, 4, 3, 2, 1"
+  // "Lets count to five: 1, 2, 3, 4, 5"
+  log(s"Lets count to five: ${ARRAY.mkString(", ")}")
+
+  // "Lets count backwards now: 5, 4, 3, 2, 1"
+  log(s"Lets count backwards now: ${ARRAY.reverse.mkString(", ")}")
 }
 ```
 
