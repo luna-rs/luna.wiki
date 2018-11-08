@@ -9,3 +9,5 @@ Table of Contents
   * [Server Configuration]()
 - [Writing plugins]()
   * [Introduction to Scala]()
+  * [How it works]()
+  * [Writing concise plugins]()
