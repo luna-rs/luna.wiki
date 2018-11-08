@@ -1,16 +1,1 @@
-Welcome to the wiki! Here, everything related to getting started with Luna will be available to read. This guides on this wiki assume that one already knows how to install Java and setup an IDE.
-
-## Downloads
-todo
-
-## IDE Configuration
-todo
-
-## RSA
-todo
-
-## Client Configuration
-todo
-
-## Server Configuration
-todo
+Welcome to the wiki! Here, everything related to getting started with Luna and writing plugins will be available to read. The guides on this wiki assume that one already knows how to install Java, setup an IDE, and write Java (or Scala) code at an average level.
