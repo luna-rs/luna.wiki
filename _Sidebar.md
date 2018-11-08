@@ -11,3 +11,5 @@ Table of Contents
   * [Introduction to Scala]()
   * [How it works]()
   * [The plugin API]()
+  * [A simple plugin example]()
+  * [Plugin repository]()
