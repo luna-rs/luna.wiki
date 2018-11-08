@@ -10,4 +10,4 @@ Table of Contents
 - [Writing plugins]()
   * [Introduction to Scala]()
   * [How it works]()
-  * [Learning the API]()
+  * [The plugin API]()
