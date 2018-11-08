@@ -1,4 +1,11 @@
 Table of Contents
 
-- [Introduction](https://github.com/lare96/luna/wiki)
-  * [Downloads](https://github.com/lare96/luna/wiki#downloads)
+- [Home](https://github.com/lare96/luna/wiki)
+- [Getting started]()
+  * [Downloads]()
+  * [IDE Configuration]()
+  * [RSA]()
+  * [Client Configuration]()
+  * [Server Configuration]()
+- [Writing plugins]()
+  * [Introduction to Scala]()
