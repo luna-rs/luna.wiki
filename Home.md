@@ -1,1 +1,1 @@
-Welcome to the wiki! Here, everything related to getting started with Luna and writing plugins will be available to read. The guides on this wiki assume that one already knows how to install Java, setup an IDE, and write Java (or Scala) code at an average level.
+Welcome to the wiki! Here, everything related to getting started with Luna and writing plugins will be available to read. The guides on this wiki assume that one already knows how to install Java, setup an IDE, and write Java code at an average level.
