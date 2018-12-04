@@ -8,6 +8,8 @@ A lot of developers are turned off by the idea of having to learn a new language
 
 ```kotlin
 // Sends player count!
+import api.*
+
 cmd("players", RIGHTS_PLAYER) {
     val count = world.players.size
     it.plr.sendMessage("There are $count players online!")
