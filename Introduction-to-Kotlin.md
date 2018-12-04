@@ -13,6 +13,8 @@ cmd("players", RIGHTS_PLAYER) {
     it.plr.sendMessage("There are $count players online!")
 }
 ```
+One of the best ways to get started is to simply look at existing plugins. Give it a try!
+
 ## Why Kotlin?
 A secondary language for plugins should be expressive, compact, and easy to understand. The language should also be compatible with and conceptually similar to Java (the primary language).
 
