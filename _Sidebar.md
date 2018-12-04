@@ -1,13 +1,13 @@
 Table of Contents
 
 - [Home](https://github.com/lare96/luna/wiki)
-- [Getting started]()
+- [Getting Started]()
   * [Downloads]()
   * [IDE Configuration]()
   * [RSA]()
   * [Client Configuration]()
   * [Server Configuration]()
-- [Writing plugins]()
+- [Writing Plugins]()
   * [Introduction to Kotlin]()
   * [Plugin structure]()
   * [Plugin API]()
