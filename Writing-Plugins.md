@@ -6,4 +6,4 @@ This section will explain how to begin writing Kotlin plugins. Please pick which
 * [Simple Plugin Example](https://github.com/luna-rs/luna/wiki/Simple-Plugin-Example)
 * [Plugin Repository](https://github.com/luna-rs/luna/wiki/Plugin-Repository)
 ***
-[Continue to next section.](https://github.com/luna-rs/luna/wiki/Introduction-to-Kotlin)
+[Continue to next section.](https://github.com/luna-rs/luna/wiki/Introduction)
