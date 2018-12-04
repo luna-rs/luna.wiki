@@ -1,4 +1,4 @@
-Let's use what we've just learned to write a simple plugin. The plugin we're going to write will spawn NPC 520 at (3200, 3200) and make them give the player an item after some dialogue.
+Let's use what we've just learned to write a simple plugin. The plugin we're going to write will spawn NPC 1 at (3200, 3200) and make them give the player an item after some dialogue.
 
 All of this can be done nicely in one small script, so let's create one called `niceNpc`. The first thing that all scripts require is the API import, so let's do that
 ```kotlin
@@ -19,7 +19,7 @@ import io.luna.game.model.item.Item
 
 val giftItem = Item(995, 2_000_000) // 2M coins
 
-on(ServerLaunchEvent::class) { world.spawnNpc(520, 3200, 3200) }
+on(ServerLaunchEvent::class) { world.spawnNpc(1, 3200, 3200) }
 ```
 The NPC is spawned and we have our item declared. Now lets make it so that when we talk to the NPC, he will start a conversation with us and give us the item.
 ```kotlin
@@ -43,15 +43,15 @@ fun giveGift(plr: Player, id: Int) {
         .open()
 }
 
-npc1(520) { giveGift(it.plr, it.npc.id) }
+npc2(1) { giveGift(it.plr, it.npc.id) }
 
-on(ServerLaunchEvent::class) { world.spawnNpc(520, 3200, 3200) }
+on(ServerLaunchEvent::class) { world.spawnNpc(1, 3200, 3200) }
 ```
 And there you go! All of the functionality detailed is now implemented. We're almost done, we just need a metadata (plugin.toml) file. Create one and add this code to it
 ```toml
 [metadata]
 name = "Nice NPC"
-description = "A plugin that enables NPC(520) at (3200, 3200) to give free gifts of 2M coins."
+description = "A plugin that enables NPC(1) at (3200, 3200) to give free gifts of 2M coins."
 version = "1.0"
 authors = [
   "<your_name>"
