@@ -13,7 +13,11 @@ cmd("players", RIGHTS_PLAYER) {
     it.plr.sendMessage("There are $count players online!")
 }
 ```
+## Why Kotlin?
+A secondary language for plugins should be expressive, compact, and easy to understand. The language should also be compatible with and conceptually similar to Java (the primary language).
+
+Kotlin fits that bill more than any other popular JVM language at the moment.
 ***
-[Continue to next section.](https://github.com/luna-rs/luna/wiki/IDE-Configuration)
+[Continue to next section.](https://github.com/luna-rs/luna/wiki/Plugin-Structure)
 
 
