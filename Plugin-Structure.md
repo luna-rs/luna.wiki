@@ -1,5 +1,5 @@
 ## What is a Plugin?
-A plugin is a group of files that make up a specific piece of content. Plugins are designed to be toggled on and off depending on when they are desired; for instance, turning on a "Double XP" plugin during a double xp weekend (and turning it off once the weekend ends).
+A plugin is a group of files contained within a single folder that make up a specific piece of content. Plugins are designed to be toggled on and off depending on when they are desired; for instance, turning on a "Double XP" plugin during a double xp weekend (and turning it off once the weekend ends).
 
 Plugins are made up a few different files
 * Script dependencies (.kt files)
