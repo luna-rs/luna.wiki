@@ -5,5 +5,5 @@ This section will explain how to get started setting up Luna. Please pick which 
 * [RSA](https://github.com/luna-rs/luna/wiki/RSA)
 * [Client Configuration](https://github.com/luna-rs/luna/wiki/Client-Configuration)
 * [Server Configuration](https://github.com/luna-rs/luna/wiki/Server-Configuration)
-
+***
 [Continue to next section.](https://github.com/luna-rs/luna/wiki/Downloads)
