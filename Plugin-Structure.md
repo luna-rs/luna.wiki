@@ -1,1 +1,24 @@
-...
+## What is a Plugin?
+A plugin is a group of files that make up a specific piece of content. Plugins are designed to be toggled on and off depending on when they are desired; for instance, turning on a "Double XP" plugin during a double xp weekend (and turning it off once the weekend ends).
+
+Plugins are made up a few different files
+* Script dependencies (.kt files)
+* Scripts (.kts files)
+* Metadata (.toml file)
+
+## Script dependency (.kt)
+A script dependency is a _compiled_ .kt file that one or more scripts depend on. Script dependencies can interact with any other compiled Kotlin or Java files in the codebase. Although Java classes **can** retrieve values and functions from script dependencies, they never should because its almost always indicative of bad design.
+
+## Script (.kts)
+A script is an _interpreted_ .kts file that nothing depends on. It can access all script dependencies and Java files in the codebase.
+
+Warning: Scripts **cannot** declare top level values with 'private' or interpretation will fail when the value is accessed. To minimize potential errors, **nothing** should be declared with 'private' inside scripts.
+
+## Metadata (.toml)
+Metadata is a parsed .toml file simply named "plugin." It contains a few placeholders for entering data about the plugin
+* _Name_: The name of the plugin 
+* _Description_: What does the plugin do?
+* _Version_: The plugin version, can have up to three dots
+* _Authors_: Who wrote this plugin?
+***
+[Continue to next section.](https://github.com/luna-rs/luna/wiki/Plugin-API)
