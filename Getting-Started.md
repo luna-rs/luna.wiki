@@ -1,4 +1,4 @@
-This section will explain how to get started setting up Luna. Please pick which subsection you'd like to read
+This section will explain how to get started setting up Luna. The setup process shown was done on Windows using Intellij IDEA. Please pick which subsection you'd like to read
 
 * [Downloads](https://github.com/luna-rs/luna/wiki/Downloads)
 * [IDE Configuration](https://github.com/luna-rs/luna/wiki/IDE-Configuration)
