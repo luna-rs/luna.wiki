@@ -11,5 +11,5 @@ Table of Contents
   * [Introduction to Kotlin]()
   * [Plugin structure]()
   * [Plugin API]()
-  * [A simple plugin example]()
+  * [Simple Plugin Example]()
   * [Plugin repository]()
