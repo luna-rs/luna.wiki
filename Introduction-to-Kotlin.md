@@ -13,5 +13,7 @@ cmd("players", RIGHTS_PLAYER) {
     it.plr.sendMessage("There are $count players online!")
 }
 ```
+***
+[Continue to next section.](https://github.com/luna-rs/luna/wiki/IDE-Configuration)
 
 
