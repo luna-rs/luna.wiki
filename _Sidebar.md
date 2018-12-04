@@ -9,7 +9,7 @@ Table of Contents
   * [Server Configuration]()
 - [Writing Plugins]()
   * [Introduction to Kotlin]()
-  * [Plugin structure]()
+  * [Plugin Structure]()
   * [Plugin API]()
   * [Simple Plugin Example]()
   * [Plugin repository]()
