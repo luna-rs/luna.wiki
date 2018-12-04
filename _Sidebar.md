@@ -12,4 +12,4 @@ Table of Contents
   * [Plugin Structure]()
   * [Plugin API]()
   * [Simple Plugin Example]()
-  * [Plugin repository]()
+  * [Plugin Repository]()
