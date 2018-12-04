@@ -24,5 +24,7 @@ Metadata is a parsed .toml file simply named "plugin." It contains a few placeho
 * _Description_: What does the plugin do?
 * _Version_: The plugin version, can have up to three dots
 * _Authors_: Who wrote this plugin?
+
+All plugins **must** have a metadata file or they won't be parsed.
 ***
 [Continue to next section.](https://github.com/luna-rs/luna/wiki/Plugin-API)
