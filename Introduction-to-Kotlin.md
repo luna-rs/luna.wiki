@@ -1,3 +1,21 @@
+## How does it work?
+The plugin design follows a pipeline based publish-subscribe model. In other words, it works by sending events to listeners that are declared in scripts. Take for example, this script
+```kotlin
+import api.*
+
+button(1) { it.plr.sendMessage("You clicked button with 1 as its identifier.") }
+```
+and this engine code
+
+```java
+...
+int buttonId = buffer.getValue();
+plugins.post(new ButtonClickEvent(plr, buttonId));
+```
+Posting the event sends it to all listeners listening for `ButtonClickEvent`. It will iterate through every listener until there are no more left or until its terminated. Specfic functions, like `button` will terminate the event automatically.
+
+Then in game, if we click a button with an identifier of `1` we will get the message `You clicked button with 1 as its identifier.`
+
 ## Learning Kotlin
 Kotlin is a programming language within the Java ecosystem. It should be easy to pick up, especially if you're familiar with Java or Scala. Here are a few great resources to get you started
 
