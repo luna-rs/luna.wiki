@@ -1,11 +1,18 @@
 ## How does it work?
-The plugin design follows a pipeline based publish-subscribe model. In other words, it works by traversing events through listeners that are declared in scripts. The traversal can be terminated in a number of different ways. Take for example, this script
+The plugin design follows a pipeline based publish-subscribe model. In other words, it works by traversing events through listeners that are declared in scripts. When an event is posted, the engine will dispatch it to its pipeline containing listeners of its type. It will either then be linked to a listener by a matcher and terminated (optimization), or it will have to traverse all other listeners until the event is terminated or the traversal is complete. Event termination is the equivalent to `break;`ing the traversal of the event in the pipeline.
+
+Take for example, this script with a listener that doesn't terminate the event
+```kotlin
+import api.predef.*
+
+on(ButtonClickEvent::class) { plr.sendMessage("You clicked button with $id as its identifier.") }
+```
+and another similar one, but using a matcher that **does** terminate the event
 ```kotlin
 import api.predef.*
 
 button(1) { plr.sendMessage("You clicked a button with 1 as its identifier.") }
 ```
-When an event is posted, the engine will dispatch it to all listeners in the pipeline of its type. It will either be linked to a listener by a matcher (optimization), or it will have to traverse all listeners until the event is terminated or the traversal is complete.
 
 Specfic functions that use a `Matcher` for optimizations like `button`, will terminate the event automatically. You will learn more about event interception functions in a later section.
 
