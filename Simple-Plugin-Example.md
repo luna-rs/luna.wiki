@@ -1,36 +1,50 @@
 Let's use what we've just learned to write a simple plugin. The plugin we're going to write will spawn NPC 1 at (3200, 3200) and make them give the player an item after some dialogue.
 
-All of this can be done nicely in one small script, so let's create one called `niceNpc`. The first thing that all scripts require is the API import, so let's do that
+All of this can be done nicely in one small script, so let's create one called `niceMan.kts` in package `world.npcs.niceMan`. The first thing that all scripts require is the API import, so let's do that
 ```kotlin
-import api.*
+import api.predef.*
 ```
-We want the item they give us to be easily changeable, so lets store them in a property
+We want the item they give us to be easily modifiable, so lets store it in a property
 ```kotlin
-import api.*
+import api.predef.*
 import io.luna.game.model.item.Item
 
-val giftItem = Item(995, 2_000_000) // 2M coins
+val giftItem = Item(995, 2_000_000) // Store item
 ```
 Now lets spawn the NPC. We can do this by intercepting `ServerLaunchEvent` and using a `World` extension function to spawn it.
 ```kotlin
-import api.*
+import api.predef.*
 import io.luna.game.event.impl.ServerLaunchEvent
 import io.luna.game.model.item.Item
 
-val giftItem = Item(995, 2_000_000) // 2M coins
+val giftItem = Item(995, 2_000_000)
+
+// Spawn NPC on launch
+on(ServerLaunchEvent::class) { world.spawnNpc(1, 3200, 3200) }
+```
+Now let's invoke the **second** NPC click (for "Talk-to") matcher function so we can talk.
+```kotlin
+import api.predef.*
+import io.luna.game.event.impl.ServerLaunchEvent
+import io.luna.game.model.item.Item
+
+val giftItem = Item(995, 2_000_000)
+
+// Add second click event for NPC(1)
+npc2(1) { ... }
 
 on(ServerLaunchEvent::class) { world.spawnNpc(1, 3200, 3200) }
 ```
-The NPC is spawned and we have our item declared. Now lets make it so that when we talk to the NPC, he will start a conversation with us and give us the item.
+... and add in the conversation. We can do that through the `DialogueQueueBuilder` and its functions
 ```kotlin
-import api.*
+import api.predef.*
 import io.luna.game.event.impl.ServerLaunchEvent
 import io.luna.game.model.item.Item
-import io.luna.game.model.mob.Player
 
-val giftItem = Item(995, 2_000_000) // 2M coins
+val giftItem = Item(995, 2_000_000)
 
-fun giveGift(plr: Player, id: Int) {
+npc2(1) {
+    // And add in the dialogue.
     plr.newDialogue()
         .npc(id, "Hello! How're you doing?")
         .player("Not too bad, just learning some scripting.")
@@ -43,20 +57,18 @@ fun giveGift(plr: Player, id: Int) {
         .open()
 }
 
-npc2(1) { giveGift(it.plr, it.npc.id) }
-
 on(ServerLaunchEvent::class) { world.spawnNpc(1, 3200, 3200) }
 ```
-And there you go! All of the functionality detailed is now implemented. We're almost done, we just need a metadata (plugin.toml) file. Create one and add this code to it
+Which completes the scripting portion of writing a new plugin. Now we need to make a `plugin.toml` file in the same directory as `niceMan.kts` containing this
 ```toml
 [metadata]
-name = "Nice NPC"
-description = "A plugin that enables NPC(1) at (3200, 3200) to give free gifts of 2M coins."
-version = "1.0"
+name = "Nice man"
+description = "A plugin that enables 'Man' NPCs to give free gifts of 2M coins."
+version = "your.luna.version"
 authors = [
-  "<your_name>"
+  "your_name"
 ]
 ```
-And finally, replace <your_name> with your name. Build and run the server to test it. Congratulations, you've just developed and installed your very first plugin!
+And finally, replace `your_name` and `your.luna.version` with your own values. Build and run the server to test it. Congratulations, you've just developed and installed your very first plugin!
 ***
 [Continue to next section.](https://github.com/luna-rs/luna/wiki/Plugin-Repository)
