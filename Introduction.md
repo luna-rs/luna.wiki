@@ -1,20 +1,14 @@
 ## How does it work?
-The plugin design follows a pipeline based publish-subscribe model. In other words, it works by sending events to listeners that are declared in scripts. Take for example, this script
+The plugin design follows a pipeline based publish-subscribe model. In other words, it works by traversing events through listeners that are declared in scripts. The traversal can be terminated in a number of different ways. Take for example, this script
 ```kotlin
-import api.*
+import api.predef.*
 
-button(1) { it.plr.sendMessage("You clicked button with 1 as its identifier.") }
+button(1) { plr.sendMessage("You clicked a button with 1 as its identifier.") }
 ```
-and this engine code
 
-```java
-...
-int buttonId = buffer.getValue();
-plugins.post(new ButtonClickEvent(plr, buttonId));
-```
-Posting the event sends it to all listeners listening for `ButtonClickEvent`. It will iterate through every listener until there are no more left or until its terminated. Specfic functions, like `button` will terminate the event automatically.
+When a button is clicked, the engine will dispatch a `ButtonClickEvent` to all listeners in the type's pipeline. It will iterate through every listener until there are no more left or until its terminated. Specfic functions, like `button` will terminate the event automatically.
 
-Then in game, if we click a button with an identifier of `1` we will get the message `You clicked button with 1 as its identifier.`
+Then in game, if we click a button with an identifier of `1` we will get the message `You clicked a button with 1 as its identifier.`
 
 ## Learning Kotlin
 Kotlin is a programming language within the Java ecosystem. It should be easy to pick up, especially if you're familiar with Java or Scala. Here are a few great resources to get you started
@@ -26,11 +20,11 @@ A lot of developers are turned off by the idea of having to learn a new language
 
 ```kotlin
 // Sends player count!
-import api.*
+import predef.api.*
 
 cmd("players", RIGHTS_PLAYER) {
     val count = world.players.size
-    it.plr.sendMessage("There are $count players online!")
+    plr.sendMessage("There are $count players online!")
 }
 ```
 One of the best ways to get started, is to simply look at existing plugins. Give it a try!
