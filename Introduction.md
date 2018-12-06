@@ -5,10 +5,9 @@ import api.predef.*
 
 button(1) { plr.sendMessage("You clicked a button with 1 as its identifier.") }
 ```
+When an event is posted, the engine will dispatch it to all listeners in the pipeline of its type. It will either be linked to a listener by a matcher (optimization), or it will have to traverse all listeners until the event is terminated or the traversal is complete.
 
-When a button is clicked, the engine will dispatch a `ButtonClickEvent` to all listeners in the type's pipeline. It will iterate through every listener until there are no more left or until its terminated. Specfic functions, like `button` will terminate the event automatically.
-
-Then in game, if we click a button with an identifier of `1` we will get the message `You clicked a button with 1 as its identifier.`
+Specfic functions that use a `Matcher` for optimizations like `button`, will terminate the event automatically. You will learn more about event interception functions in a later section.
 
 ## Learning Kotlin
 Kotlin is a programming language within the Java ecosystem. It should be easy to pick up, especially if you're familiar with Java or Scala. Here are a few great resources to get you started
