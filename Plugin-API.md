@@ -16,7 +16,7 @@ on(CommandEvent::class) {
 }
 ```
 
-To terminate events explicitly, use `terminate()`
+To terminate events explicitly, use `this.terminate()`
 ```kotlin
 import api.predef.*
 
@@ -25,20 +25,19 @@ on(CommandEvent::class) {
     terminate() // Event will stop traversing!
 }
 ```
-Implicit terminations happen when `condition` or optimized `Matcher` functions are used.
+Implicit terminations happen when `on.condition` or optimized `Matcher` functions are used.
 ```kotlin
 import api.predef.*
 
-// These listeners below implicitly terminate their events.
 on(WidgetFirstItemClickEvent::class)
     .condition { widgetId == 5068 }
-    .then { ... }
+    .then { ... } // 'then' do something
 
 cmd("mypos", RIGHTS_DEV) { ... }
 
 button(4100) { ... }
 ```
-However, streamlined conditions that **do not** terminate the event are still possible through `filter`.
+However, streamlined conditions that **do not** terminate the event are still possible through `on.filter`.
 ```kotlin
 import api.predef*
 
@@ -48,8 +47,10 @@ on(WidgetFirstItemClickEvent::class)
     .then { ... }
 ```
 
+For more information, see the `api.event` package.
+
 ## Helper properties & functions
-Commonly used properties and fields are available to every script within the `api.predef` package.
+Helper properties and functions are available to every script by declaring `import api.predef.*`. For more information, see the `api.predef` package.
 
 ## Attribute delegates
 Attributes are temporary (transient) or permanent (persistent) values assigned to mobs. Delegates allow us to access attributes as if they were properties.
@@ -84,11 +85,10 @@ fun someFunction(plr: Player) {
     }
 }
 ```
-
 ## Shop building
 The `api.shop` package uses receiver functions to create a compact and elegant DSL for building shops.
 
-A simple shop declaration with no items looks like:
+A simple shop declaration with no items or open listeners looks like
 ```kotlin
 shop {
     name = "Test Shop"
@@ -113,7 +113,7 @@ shop {
     }
 }
 ```
-And finally, we can allow our shop to be opened by using `open`. The properties inside are forwarded to optimized `Matcher` functions (and have the same names).
+And finally, we can add some event listeners using `open`. The properties inside are forwarded to optimized `Matcher` functions (and have the same names).
 ```kotlin
 shop {
     name = "Test Store"
