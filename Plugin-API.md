@@ -63,8 +63,8 @@ import io.luna.model.mob.Player
 var Player.myAttribute by Attr<Int>("my_attribute")
 
 fun someFunction(plr: Player) {
-    plr.myAttribute = 3
-    println(plr.myAttribute)
+    plr.myAttribute = rand(1, 10)
+    plr.sendMessage("my_attribute value is ${plr.myAttribute}")
 }
 ```
 A delegate also exists for creating compact attribute timers.
@@ -78,7 +78,7 @@ fun someFunction(plr: Player) {
 
     // Satisfied if uninitialized or time since last reset > 2000ms
     if(plr.myTimer > 2000) {
-        println("someFunction can only be called once every 2000ms")
+        plr.sendMessage("someFunction can only be called once every 2000ms")
 
         // Reset the timer
         plr.myTimer = -1
