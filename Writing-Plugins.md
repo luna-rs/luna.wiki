@@ -4,6 +4,5 @@ This section will explain how to begin writing Kotlin plugins. Please pick which
 * [Plugin Structure](https://github.com/luna-rs/luna/wiki/Plugin-Structure)
 * [Plugin API](https://github.com/luna-rs/luna/wiki/Plugin-API)
 * [Simple Plugin Example](https://github.com/luna-rs/luna/wiki/Simple-Plugin-Example)
-* [Plugin Repository](https://github.com/luna-rs/luna/wiki/Plugin-Repository)
 ***
 [Continue to next section.](https://github.com/luna-rs/luna/wiki/Introduction)
