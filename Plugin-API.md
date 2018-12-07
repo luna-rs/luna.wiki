@@ -6,7 +6,18 @@ Every script has to have `import api.predef.*` as a top level declaration for im
 The rest of this section will elaborate on the specific functionality that the API provides for scripts.
 
 ## Event interception functions
-These kinds of functions use receivers in order to streamline code. The main event interception function is `on`. It does not terminate events by default. ex.
+These kinds of functions listen for events of a specific type. They use event receivers for all functions, which means that they have direct access to all event functions and properties. For example
+```kotlin
+import api.predef.*
+
+on(LoginEvent::class) {
+    // We can use 'plr' directly from 'LoginEvent'
+    // In other words, 'this' = 'LoginEvent'
+    plr.sendMessage("You have just logged in! Welcome!")
+}
+```
+
+ The main event interception function is `on`. It does not terminate events by default. ex.
 ```kotlin
 import api.predef.*
 
@@ -39,7 +50,7 @@ button(4100) { ... }
 ```
 However, streamlined conditions that **do not** terminate the event are still possible through `on.filter`.
 ```kotlin
-import api.predef*
+import api.predef.*
 
 // Does not terminate the event.
 on(WidgetFirstItemClickEvent::class)
