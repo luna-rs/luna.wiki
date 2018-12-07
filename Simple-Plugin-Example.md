@@ -71,4 +71,4 @@ authors = [
 ```
 And finally, replace `your_name` and `your.luna.version` with your own values. Build and run the server to test it. Congratulations, you've just developed and installed your very first plugin!
 ***
-[Continue to next section.](https://github.com/luna-rs/luna/wiki/Plugin-Repository)
+[Continue to next section.](https://github.com/luna-rs/luna/wiki)
