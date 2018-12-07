@@ -6,7 +6,7 @@ Every script has to have `import api.predef.*` as a top level declaration for im
 The rest of this section will elaborate on the specific functionality that the API provides for scripts.
 
 ## Event interception functions
-These kinds of functions listen for events of a specific type. They use event receivers for all functions, which means that they have direct access to all event functions and properties. For example
+These kinds of functions listen for events of a specific type. They use event receivers for all functions, which means that they have direct access to all event functions and properties.
 ```kotlin
 import api.predef.*
 
@@ -17,7 +17,7 @@ on(LoginEvent::class) {
 }
 ```
 
- The main event interception function is `on`. It does not terminate events by default. ex.
+ The main event interception function is `on`. It does not terminate events by default.
 ```kotlin
 import api.predef.*
 
@@ -36,25 +36,26 @@ on(CommandEvent::class) {
     terminate() // Event will stop traversing!
 }
 ```
-Implicit terminations happen when `on.condition` or optimized `Matcher` functions are used.
+Implicit terminations happen when `on.filter` or optimized `Matcher` functions are used.
 ```kotlin
 import api.predef.*
 
 on(WidgetFirstItemClickEvent::class)
-    .condition { widgetId == 5068 }
-    .then { ... } // 'then' do something
+    .filter { widgetId == 5068 }
+    .then { ... } // Run and terminate event if condition is satisfied
 
+// Optimized matcher functions
 cmd("mypos", RIGHTS_DEV) { ... }
 
 button(4100) { ... }
 ```
-However, streamlined conditions that **do not** terminate the event are still possible through `on.filter`.
+However, streamlined conditions that **do not** terminate the event are still possible through `on.condition`.
 ```kotlin
 import api.predef.*
 
 // Does not terminate the event.
 on(WidgetFirstItemClickEvent::class)
-    .filter { widgetId == 5068 }
+    .condition { widgetId == 5068 }
     .then { ... }
 ```
 
