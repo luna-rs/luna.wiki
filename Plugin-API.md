@@ -70,7 +70,7 @@ Attributes are temporary (transient) or permanent (persistent) values assigned t
 The syntax for using them is as follows
 ```kotlin
 import api.attr.Attr
-import io.luna.model.mob.Player
+import io.luna.game.model.mob.Player
 
 var Player.myAttribute by Attr<Int>("my_attribute")
 
@@ -82,7 +82,7 @@ fun someFunction(plr: Player) {
 A delegate also exists for creating compact attribute timers.
 ```kotlin
 import api.attr.Stopwatch
-import io.luna.model.mob.Player
+import io.luna.game.model.mob.Player
 
 var Player.myTimer by Stopwatch("my_timer")
 
