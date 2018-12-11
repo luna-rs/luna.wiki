@@ -2,7 +2,6 @@ Table of Contents
 
 - [Home](https://github.com/lare96/luna/wiki)
 - [Getting Started](https://github.com/luna-rs/luna/wiki/Getting-Started)
-  * [Downloads](https://github.com/luna-rs/luna/wiki/Downloads)
   * [IDE Configuration](https://github.com/luna-rs/luna/wiki/IDE-Configuration)
   * [RSA](https://github.com/luna-rs/luna/wiki/RSA)
   * [Client Configuration](https://github.com/luna-rs/luna/wiki/Client-Configuration)
