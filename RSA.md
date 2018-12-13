@@ -1,5 +1,5 @@
 ## Why is RSA important?
-RSA is an encryption algorithm. It's used towards the end of login protocol to protect sensitive information (ISAAC seed, username, password) sent from the client from being sniffed.
+RSA is an encryption algorithm. It's used towards the end of login protocol to protect sensitive information (ISAAC seed, username, password) sent from the client from being sniffed. For that reason, it's incredibly important that the default RSA keys that Luna ships with are changed.
 
 ## Generating new keys
 You can generate new keys by using the [official key generator](https://github.com/luna-rs/rsakeygen) for Luna. Either download the raw source code or the JAR provided in its latest [release](https://github.com/luna-rs/rsakeygen/releases).
