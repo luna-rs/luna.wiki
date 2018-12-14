@@ -17,7 +17,7 @@ This changes the default `PlayerSerializer` used to save and load persistent dat
 
 2. `JsonPlayerSerializer` saves and loads data to local `JSON` files.
 
-3. `SqlPlayerSerializer` saves and loads data to an `SQL` database.
+3. `SqlPlayerSerializer` (experimental) saves and loads data to local SQL databases.
 * `plugin_gui`
 
 The plugin GUI allows for specific plugins to be enabled and disabled on startup. By default it's off and all plugins are loaded. Use `true` to enable it.
