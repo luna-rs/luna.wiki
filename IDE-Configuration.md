@@ -9,6 +9,7 @@ Once you've confirmed that, you can proceed with the default settings as normal.
 * `./src/main/java`
 * `./src/main/resources/`
 * `./src/test/java/`
+* `./src/test/resources/`
 
 Build the project and the excluded output folder should appear. 
 
