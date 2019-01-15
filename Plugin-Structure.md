@@ -16,6 +16,20 @@ Scripts **can** have class declarations, but they will only be visible to member
 
 Warning: Scripts **cannot** declare top level values with `private` or interpretation will fail when the value is accessed. To minimize potential errors, **nothing** should be declared with `private` inside scripts.
 
+Also please note that only code within listeners is executed on the game thread. For that reason, all initialization logic should be within a `ServerLaunchEvent`.
+
+```kotlin
+import api.predef.*
+
+// Do this!
+on(ServerLaunchEvent::class) {
+    world.addNpc(id = 1, x = 3200, y = 3200)
+}
+
+// Don't do this...
+world.addNpc(id = 1, x = 3200, y = 3200)
+```
+
 ## Metadata (.toml)
 Metadata is a parsed .toml file simply named "plugin." It contains a few placeholders for entering data about the plugin
 * _Name_: The name of the plugin 
