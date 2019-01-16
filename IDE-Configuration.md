@@ -1,7 +1,7 @@
 ## Introduction
 This section will cover initial IDE configuration and setup for Intellij IDEA.
-1. [Importing the project](#importing-the-project)
-2. [Implicit predef import](#implicit-predef-import)
+* [Importing the project](#importing-the-project)
+* [Implicit predef import](#implicit-predef-import)
 <br/>
 
 ## Importing the project
