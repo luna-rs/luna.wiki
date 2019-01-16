@@ -1,9 +1,9 @@
 ## Introduction
 This section will explain what plugins are and how they're structured.
-1. [What is a plugin?](#what-is-a-plugin)
-2. [Script dependency (.kt)](#script-dependency-kt)
-3. [Script (.kts)](#script-kts)
-4. [Metadata (.toml)](#metadata-toml)
+* [What is a plugin?](#what-is-a-plugin)
+* [Script dependency (.kt)](#script-dependency-kt)
+* [Script (.kts)](#script-kts)
+* [Metadata (.toml)](#metadata-toml)
 <br/>
 
 ## What is a plugin?
