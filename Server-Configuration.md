@@ -5,7 +5,7 @@ The `/.data/luna.toml` file contains all of the configuration required to set up
 This changes the starting position of all players.
 * `experience_multiplier`
 
-This changes the experience rate for all players. x1 is the equivalent to OSRS rates.
+This changes the experience rate for all players. A value of `1.0` is the equivalent to OSRS XP rates.
 * `port`
 
 This changes the port that the server binds to.
