@@ -1,3 +1,9 @@
+## Introduction
+This section will cover initial IDE configuration and setup for Intellij IDEA.
+1. [Importing the project](#importing-the-project)
+2. [Implicit predef import](#implicit-predef-import)
+<br/>
+
 ## Importing the project
 When importing the project into Intellij, ensure that you create it as a Maven project. The settings should look like this
 
@@ -12,6 +18,8 @@ Once you've confirmed that, you can proceed with the default settings as normal.
 * `./src/test/resources/`
 
 Build the project and the excluded output folder should appear. 
+<br/>
+<br/>
 
 ## Implicit predef import
 
