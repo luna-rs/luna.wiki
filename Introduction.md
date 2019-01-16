@@ -10,6 +10,8 @@ button(1) {
 }
 ```
  You will learn more about event interception functions in a later section.
+<br/>
+<br/>
 
 ## Learning Kotlin
 Kotlin is a programming language within the Java ecosystem. It should be easy to pick up, especially if you're familiar with Java or Scala. Here are a few great resources to get you started
@@ -29,6 +31,8 @@ cmd("players", RIGHTS_PLAYER) {
 }
 ```
 One of the best ways to get started is to simply look at existing plugins. Give it a try!
+<br/>
+<br/>
 
 ## Why Kotlin?
 A secondary language for plugins should be expressive, compact, and easy to understand. The language should also be compatible with and conceptually similar to Java (the primary language).
