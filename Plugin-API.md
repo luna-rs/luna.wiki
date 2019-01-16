@@ -1,5 +1,5 @@
 ## What is the API?
-The API is a set of properties, functions, and classes that provide scripting functionality to scripts. It acts as a bridge between Java and Kotlin, caching interpreted listeners that events will be posted to. 
+The API is a set of properties, functions, and classes that provide scripting functionality. It acts as a bridge between Java and Kotlin, caching interpreted listeners that events will be posted to. 
 
 Every script has to have `import api.predef.*` as a top level declaration for importing vital scripting functions into local scope.
 
