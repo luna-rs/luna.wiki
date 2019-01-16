@@ -1,7 +1,21 @@
+## Introduction
+This section will explain how to use the various components of the plugin API.
+* [What is the API?](#what-is-the-api)
+* [Event interception functions](#event-interception-functions)
+* [Helper properties & functions](#helper-properties--functions)
+* [Attribute delegates](#attribute-delegates)
+* [Shop building](#shop-building)
+* [Loot tables](#loot-tables)
+<br/>
+<br/>
+
 ## What is the API?
 The API is a set of properties, functions, and classes that provide scripting functionality. It acts as a bridge between Java and Kotlin, caching interpreted listeners that events will be posted to. 
 
 The rest of this section will elaborate on the specific functionality that the API provides for scripts.
+<br/>
+<br/>
+<br/>
 
 ## Event interception functions
 These kinds of functions listen for events of a specific type. They use event receivers for all functions, which means that they have direct access to all event functions and properties.
@@ -14,8 +28,9 @@ on(LoginEvent::class) {
     plr.sendMessage("You have just logged in! Welcome!")
 }
 ```
+<br/>
 
- The main event interception function is `on`. It does not terminate events by default.
+The main event interception function is `on`. It does not terminate events by default.
 ```kotlin
 import api.predef.*
 
@@ -24,6 +39,7 @@ on(CommandEvent::class) {
     plr.sendMessage("Command entered was $name!")
 }
 ```
+<br/>
 
 To terminate events explicitly, use `this.terminate()`
 ```kotlin
@@ -34,6 +50,8 @@ on(CommandEvent::class) {
     terminate() // Event will stop traversing!
 }
 ```
+<br/>
+
 Implicit terminations happen when `on.filter` or optimized `Matcher` functions are used.
 ```kotlin
 import api.predef.*
@@ -47,6 +65,8 @@ cmd("mypos", RIGHTS_DEV) { ... }
 
 button(4100) { ... }
 ```
+<br/>
+
 However, streamlined conditions that **do not** terminate the event are still possible through `on.condition`.
 ```kotlin
 import api.predef.*
@@ -56,15 +76,25 @@ on(WidgetFirstItemClickEvent::class)
     .condition { widgetId == 5068 }
     .then { ... }
 ```
+<br/>
 
 For more information, see the `api.event` package.
 
+<br/>
+<br/>
+<br/>
+
 ## Helper properties & functions
-Helper properties and functions are available to every script by declaring `import api.predef.*`. For more information, see the `api.predef` package.
+Helper properties and functions are available to every script by declaring `import api.predef.*`.
+  
+For more information, see the `api.predef` package.
+<br/>
+<br/>
+<br/>
 
 ## Attribute delegates
 Attributes are temporary (transient) or permanent (persistent) values assigned to mobs. Delegates allow us to access attributes as if they were properties.
-
+  
 The syntax for using them is as follows
 ```kotlin
 import api.attr.Attr
@@ -77,6 +107,8 @@ fun someFunction(plr: Player) {
     plr.sendMessage("my_attribute value is ${plr.myAttribute}")
 }
 ```
+<br/>
+
 A delegate also exists for creating compact attribute timers.
 ```kotlin
 import api.attr.Stopwatch
@@ -95,8 +127,12 @@ fun someFunction(plr: Player) {
     }
 }
 ```
+<br/>
+<br/>
+
 ## Shop building
 The `api.shop` package uses receiver functions to create a compact and elegant DSL for building shops.
+<br/>
 
 A simple shop declaration with no items or open listeners looks like
 ```kotlin
@@ -107,6 +143,8 @@ shop {
     currency = Currency.COINS // Takes coins 
 }
 ```
+<br/>
+
 We can stock shops with items by using `sell`
 ```kotlin
 shop {
@@ -123,6 +161,8 @@ shop {
     }
 }
 ```
+<br/>
+
 And finally, we can add some event listeners using `open`. The properties inside are forwarded to optimized `Matcher` functions (and have the same names).
 ```kotlin
 shop {
@@ -147,6 +187,79 @@ shop {
     }
 }
 ```
+<br/>
 For more complex shop opening logic, an explicit event listener can be declared instead.
+<br/>
+<br/>
+<br/>
+
+## Loot tables
+Loot tables are used in situations where random item selection from a group of items weighted with varying rarities is required. These include things like
+* Treasure trails
+* Drop tables
+* Barrows
+* Crystal chest
+<br/>
+
+To create a loot table, use `lootTable`. A basic table looks like so
+```kotlin
+lootTable {
+    rarity(COMMON) { // Use 'rarity' blocks to begin listing items
+        "Tinderbox" x 1
+        "Hammer" x 1 // Then list item names (or identifiers) and amounts
+    }
+
+    rarity(VERY_RARE) {
+        "Abyssal whip" x 1
+        "Coins" x 100_000..200_000
+        "Death rune" x 1000..2000
+    }
+}
+```
+<br/>
+
+To add noted items, use `noted` blocks
+```kotlin
+lootTable {
+    rarity(COMMON) {
+        "Tinderbox" x 1
+        "Hammer" x 1
+    }
+
+    rarity(UNCOMMON) {
+        "Rune kiteshield" x 1..3
+        "Dragon dagger" x 1..2
+    }
+
+    rarity(VERY_RARE) {
+        "Abyssal whip" x 1
+        "Coins" x 100_000..200_000
+        "Death rune" x 1000..2000
+
+        // Noted block makes items noted, with underlying rarity
+        noted {
+            "Iron ore" x 25..50
+            "Gold ore" x 5..10
+        }
+    }
+}
+```
+<br/>
+
+To select items from a loot table, use `pick` and `pickAll`.
+```kotlin
+val myLootTable = ... ;
+
+on(ServerLaunchEvent::class) {
+    println(myLootTable.pick()?.itemDef?.name) // 'pick' rolls on a single item in the loot table
+    
+    for(item in myLootTable.pickAll()) { // 'pickAll' rolls on ALL items in the loot table
+        println(item.itemDef.name)
+    }
+}
+```
+<br/>
+
+For more information, see the `api.item` package.
 ***
 [Continue to next section.](https://github.com/luna-rs/luna/wiki/Simple-Plugin-Example)
