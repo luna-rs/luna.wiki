@@ -251,9 +251,11 @@ To select items from a loot table, use `pick` and `pickAll`.
 val myLootTable = ... ;
 
 on(ServerLaunchEvent::class) {
-    println(myLootTable.pick()?.itemDef?.name) // 'pick' rolls on a single item in the loot table
+    // 'pick' rolls on a single item
+    println(myLootTable.pick()?.itemDef?.name)
     
-    for(item in myLootTable.pickAll()) { // 'pickAll' rolls on ALL items in the loot table
+    // 'pickAll' rolls on ALL items
+    for(item in myLootTable.pickAll()) {
         println(item.itemDef.name)
     }
 }
