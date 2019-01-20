@@ -147,16 +147,18 @@ shop {
 
 We can stock shops with items by using `sell`
 ```kotlin
-shop {
-    name = "Test Store"
+shop("Test Store") {
     buy = BuyPolicy.NONE
     restock = RestockPolicy.SLOW
     currency = Currency.COINS
 
     sell {
-        item("Abyssal whip") x 10
-        item("Dragon scimitar") x 15
-        item("Lobster", noted = true) x 500
+        "Abyssal whip" x 10
+        "Dragon scimitar" x 15
+
+        noted {
+             "Lobster" x 500
+        }    
         ...
     }
 }
@@ -165,16 +167,18 @@ shop {
 
 And finally, we can add some event listeners using `open`. The properties inside are forwarded to optimized `Matcher` functions (and have the same names).
 ```kotlin
-shop {
-    name = "Test Store"
+shop("Test Store") {
     buy = BuyPolicy.NONE
     restock = RestockPolicy.SLOW
     currency = Currency.COINS
 
     sell {
-        item("Abyssal whip") x 10
-        item("Dragon scimitar") x 15
-        item("Lobster", noted = true) x 500
+        "Abyssal whip" x 10
+        "Dragon scimitar" x 15
+
+        noted {
+             "Lobster" x 500
+        }    
         ...
     }
     
