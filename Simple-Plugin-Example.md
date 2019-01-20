@@ -4,6 +4,8 @@ All of this can be done nicely in one small script, so let's create one called `
 ```kotlin
 import api.predef.*
 ```
+<br/>
+
 We want the item they give us to be easily modifiable, so lets store it in a property
 ```kotlin
 import api.predef.*
@@ -11,6 +13,8 @@ import io.luna.game.model.item.Item
 
 val giftItem = Item(995, 2_000_000) // Store item
 ```
+<br/>
+
 Now lets spawn the NPC. We can do this by intercepting `ServerLaunchEvent` and using a `World` extension function to spawn it.
 ```kotlin
 import api.predef.*
@@ -22,6 +26,8 @@ val giftItem = Item(995, 2_000_000)
 // Spawn NPC on launch
 on(ServerLaunchEvent::class) { world.spawnNpc(1, 3200, 3200) }
 ```
+<br/>
+
 Now let's invoke the **second** NPC click (for "Talk-to") matcher function so we can talk.
 ```kotlin
 import api.predef.*
@@ -35,6 +41,8 @@ npc2(1) { ... }
 
 on(ServerLaunchEvent::class) { world.spawnNpc(1, 3200, 3200) }
 ```
+<br/>
+
 ... and add in the conversation. We can do that through the `DialogueQueueBuilder` and its functions
 ```kotlin
 import api.predef.*
@@ -59,6 +67,8 @@ npc2(1) {
 
 on(ServerLaunchEvent::class) { world.spawnNpc(1, 3200, 3200) }
 ```
+<br/>
+
 Which completes the scripting portion of writing a new plugin. Now we need to make a `plugin.toml` file in the same directory as `niceMan.kts` containing this
 ```toml
 [metadata]
@@ -69,6 +79,8 @@ authors = [
   "your_name"
 ]
 ```
+<br/>
+
 And finally, replace `your_name` and `your.luna.version` with your own values. Build and run the server to test it. Congratulations, you've just developed and installed your very first plugin!
 ***
 [Go back to home.](https://github.com/luna-rs/luna/wiki)
