@@ -15,9 +15,9 @@ This changes the default `PlayerSerializer` used to save and load persistent dat
 
 1. `PassivePlayerSerializer` doesn't save or load any data and gives everyone that logs in `DEVELOPER` rights.
 
-2. `JsonPlayerSerializer` saves and loads data to local `JSON` files.
+2. `JsonPlayerSerializer` saves and loads data using local `JSON` files.
 
-3. `SqlPlayerSerializer` saves and loads data to postgre SQL databases.
+3. `SqlPlayerSerializer` saves and loads data using postgre SQL databases.
 * `plugin_gui`
 
 The plugin GUI allows for specific plugins to be enabled and disabled on startup. By default it's off and all plugins are loaded. Use `true` to enable it.
