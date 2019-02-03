@@ -67,7 +67,7 @@ button(4100) { ... }
 ```
 <br/>
 
-However, streamlined filtering that **does not** terminate the event are still possible through `on.condition`.
+However, streamlined filtering that **does not** terminate the event is still possible through `on.condition`.
 ```kotlin
 import api.predef.*
 
