@@ -1,15 +1,46 @@
 ## How does it work?
-The plugin design follows a pipeline based publish-subscribe model. In other words, it works by traversing events through listeners that are declared in scripts. When an event is posted, the engine will dispatch it to its pipeline containing listeners of its type. It will either then be instantly linked to a listener by a matcher and terminated (optimization), or it will have to traverse all other listeners until the event is terminated or the traversal is complete. Event termination is the equivalent to declaring `break;` to end the traversal of the event in the pipeline.
-
-Specfic functions that use a `Matcher` for optimizations like `button`, will terminate the event automatically.
+The plugin model design is based on the [publish-subscribe](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern) pattern. In other words, it works by sending objects filled with data (an `Event`) to listeners that are declared in scripts.
 ```kotlin
 import api.predef.*
 
-button(1) { 
-    plr.sendMessage("You clicked a button with 1 as its identifier.") 
+on(ServerLaunchEvent::class) { // Listens for ServerLaunchEvent
+    ...
+}
+on(ItemOnItemEvent::class) { // Listens for ItemOnItemEvent
+    ...
+}
+on(PositionChangeEvent::class) { // Listens for PositionChangeEvent
+    ...
+}
+
+button(...) { // Matcher that listens for ButtonEvent
+    ... 
+}
+npc1(...) { // Matcher that listens for NpcFirstClickEvent
+    ... 
+}
+cmd(...) { // Matcher that listens for CommandEvent
+    ...
 }
 ```
- You will learn more about event interception functions in a later section.
+<br/>
+
+These listeners can either choose to terminate the event's traversal or pass it along to the next listener.
+```kotlin
+import api.predef.*
+
+on(ItemOnItemEvent::class) { // Will continue on to other listeners
+    ...
+}
+
+on(ItemOnItemEvent::class) { // Terminated, will NOT continue on to other listeners
+    ...
+    terminate()
+}
+```
+<br/>
+
+You will learn more about event interception functions in a later section.
 <br/>
 <br/>
 
