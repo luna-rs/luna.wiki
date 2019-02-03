@@ -1,5 +1,5 @@
 ## How does it work?
-The plugin design follows a pipeline based publish-subscribe model. In other words, it works by traversing events through listeners that are declared in scripts. When an event is posted, the engine will dispatch it to its pipeline containing listeners of its type. It will either then be linked to a listener by a matcher and terminated (optimization), or it will have to traverse all other listeners until the event is terminated or the traversal is complete. Event termination is the equivalent to declaring `break;` to end the traversal of the event in the pipeline.
+The plugin design follows a pipeline based publish-subscribe model. In other words, it works by traversing events through listeners that are declared in scripts. When an event is posted, the engine will dispatch it to its pipeline containing listeners of its type. It will either then be instantly linked to a listener by a matcher and terminated (optimization), or it will have to traverse all other listeners until the event is terminated or the traversal is complete. Event termination is the equivalent to declaring `break;` to end the traversal of the event in the pipeline.
 
 Specfic functions that use a `Matcher` for optimizations like `button`, will terminate the event automatically.
 ```kotlin
