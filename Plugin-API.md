@@ -97,12 +97,9 @@ Attributes are temporary (transient) or permanent (persistent) values assigned t
   
 The syntax for using them is as follows
 ```kotlin
-import api.attr.Attr
-import io.luna.game.model.mob.Player
-
 var Player.myAttribute by Attr<Int>("my_attribute")
 
-fun someFunction(plr: Player) {
+fun example(plr: Player) {
     plr.myAttribute = rand(1, 10)
     plr.sendMessage("my_attribute value is ${plr.myAttribute}")
 }
@@ -111,13 +108,9 @@ fun someFunction(plr: Player) {
 
 A delegate also exists for creating compact attribute timers.
 ```kotlin
-import api.attr.Stopwatch
-import io.luna.game.model.mob.Player
-
 var Player.myTimer by Stopwatch("my_timer")
 
-fun someFunction(plr: Player) {
-
+fun example(plr: Player) {
     // Satisfied if uninitialized or time since last reset > 2000ms
     if(plr.myTimer > 2000) {
         plr.sendMessage("someFunction can only be called once every 2000ms")
@@ -198,7 +191,7 @@ For more complex shop opening logic, an explicit event listener can be declared 
 <br/>
 
 ## Loot tables
-Loot tables are used in situations where random item selection from a group of items weighted with varying rarities is required. These include things like
+Loot tables are the equivalent to Runescape drop tables. These are used for a variety of things, including
 * Treasure trails
 * Drop tables
 * Barrows
@@ -255,7 +248,7 @@ To select items from a loot table, use `pick` and `pickAll`.
 val myLootTable = ... ;
 
 on(ServerLaunchEvent::class) {
-    // 'pick' rolls on a single item
+    // 'pick' rolls on a single random item
     println(myLootTable.pick()?.itemDef?.name)
     
     // 'pickAll' rolls on ALL items
