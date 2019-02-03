@@ -93,7 +93,7 @@ For more information, see the `api.predef` package.
 <br/>
 
 ## Attribute delegates
-Attributes are temporary (transient) or permanent (persistent) values assigned to mobs. Delegates allow us to access attributes as if they were properties.
+Attributes are temporary (transient) or permanent (persistent) values assigned to players. Delegates allow us to access attributes as if they were properties.
   
 The syntax for using them is as follows
 ```kotlin
