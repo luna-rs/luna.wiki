@@ -22,7 +22,7 @@ Kotlin is a programming language within the Java ecosystem. It should be easy to
 A lot of developers are turned off by the idea of having to learn a new language. Kotlin is such an expressive language that someone with very little programming knowledge can write simple scripts. For example...
 
 ```kotlin
-// Sends player count!
+// A command that sends player count!
 import predef.api.*
 
 cmd("players", RIGHTS_PLAYER) {
