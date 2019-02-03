@@ -261,4 +261,4 @@ on(ServerLaunchEvent::class) {
 
 For more information, see the `api.item` package.
 ***
-[Continue to next section.](https://github.com/luna-rs/luna/wiki/Simple-Plugin-Example)
+[Continue to next section.](https://github.com/luna-rs/luna/wiki/Plugin-Errors)
