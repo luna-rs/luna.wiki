@@ -46,9 +46,9 @@ world.addNpc(id = 1, x = 3200, y = 3200)
 Metadata is a parsed .toml file simply named "plugin." It contains a few placeholders for entering data about the plugin
 * _Name_: The name of the plugin 
 * _Description_: What does the plugin do?
-* _Version_: The version of Luna this plugin is compatible with
+* _Version_: The version of Luna this plugin is compatible with.
 * _Authors_: Who wrote this plugin?
 
-All plugins **must** have a metadata file or they won't be parsed.
+All plugins **must** have a metadata file or they won't be loaded.
 ***
 [Continue to next section.](https://github.com/luna-rs/luna/wiki/Plugin-API)
