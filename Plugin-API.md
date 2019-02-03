@@ -191,7 +191,7 @@ For more complex shop opening logic, an explicit event listener can be declared 
 <br/>
 
 ## Loot tables
-Loot tables are the equivalent to Runescape drop tables. These are used for a variety of things, including
+Loot tables are the equivalent to Runescape drop tables. These are used for a variety of things including
 * Treasure trails
 * NPC drops
 * Barrows
