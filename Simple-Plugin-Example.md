@@ -11,7 +11,7 @@ We want the item they give us to be easily modifiable, so lets store it in a pro
 import api.predef.*
 import io.luna.game.model.item.Item
 
-val giftItem = Item(995, 2_000_000) // Store item, 2m coins
+val giftItem = Item(995, 2_000_000) // 2M coins
 ```
 <br/>
 
