@@ -10,5 +10,4 @@ Table of Contents
   * [Introduction](https://github.com/luna-rs/luna/wiki/Introduction)
   * [Plugin Structure](https://github.com/luna-rs/luna/wiki/Plugin-Structure)
   * [Plugin API](https://github.com/luna-rs/luna/wiki/Plugin-API)
-  * [Plugin Warnings & Errors](https://github.com/luna-rs/luna/wiki/Plugin-Warnings-Errors)
   * [Simple Plugin Example](https://github.com/luna-rs/luna/wiki/Simple-Plugin-Example)
