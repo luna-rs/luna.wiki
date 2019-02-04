@@ -1,4 +1,4 @@
-Let's use what we've just learned to write a simple plugin. The plugin we're going to write will spawn NPC 1 at (3200, 3200) and make them give the player an item after some dialogue.
+Let's use what we've just learned to write a simple plugin. The plugin we're going to write will spawn NPC 1 at (3200, 3200) and make them give the player gold coins after some dialogue.
 
 All of this can be done nicely in one small script, so let's create one called `niceMan.kts` in package `world.npcs.niceMan`. The first thing that all scripts require is the API import, so let's do that
 ```kotlin
@@ -11,7 +11,7 @@ We want the item they give us to be easily modifiable, so lets store it in a pro
 import api.predef.*
 import io.luna.game.model.item.Item
 
-val giftItem = Item(995, 2_000_000) // Store item
+val giftItem = Item(995, 2_000_000) // Store item, 2m coins
 ```
 <br/>
 
