@@ -78,8 +78,19 @@ on(WidgetFirstItemClickEvent::class)
 ```
 <br/>
 
-For more information, see the `api.event` package.
+Please keep in mind that keys can only be matched to one event listener. Subsequent match attempts with the same key will throw `DuplicateMatchException`.
+```kotlin
+import api.predef.*
 
+// A DuplicateMatchException will be thrown here!!
+button(1) { doSomething() }
+
+button(1) { doSomethingElse() }
+```
+This behavior exists so that matches won't be 'silently' overwritten by future code.  
+<br/>
+
+For more information, see the `api.event` package.
 <br/>
 <br/>
 <br/>
