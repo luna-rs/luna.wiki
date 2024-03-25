@@ -6,6 +6,7 @@ Table of Contents
   * [RSA](https://github.com/luna-rs/luna/wiki/RSA)
   * [Client Configuration](https://github.com/luna-rs/luna/wiki/Client-Configuration)
   * [Server Configuration](https://github.com/luna-rs/luna/wiki/Server-Configuration)
+  * [SQL Configuration](https://github.com/luna-rs/luna/wiki/SQL-Configuration)
 - [Writing Plugins](https://github.com/luna-rs/luna/wiki/Writing-Plugins)
   * [Introduction](https://github.com/luna-rs/luna/wiki/Introduction)
   * [Plugin Structure](https://github.com/luna-rs/luna/wiki/Plugin-Structure)
