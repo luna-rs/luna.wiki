@@ -1,4 +1,4 @@
-The `/.data/luna.toml` file contains all of the configuration required to set up Luna. Here are a few settings you may want to change right off the bat
+The `/.data/luna.json` file contains all of the configuration required to set up Luna. Here are a few settings you may want to change right off the bat
 
 * `starting_position`
 
