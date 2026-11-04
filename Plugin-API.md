@@ -1,275 +1,113 @@
-## Introduction
-This section will explain how to use the various components of the plugin API.
-* [What is the API?](#what-is-the-api)
-* [Event interception functions](#event-interception-functions)
-* [Helper properties & functions](#helper-properties--functions)
-* [Attribute delegates](#attribute-delegates)
-* [Shop building](#shop-building)
-* [Loot tables](#loot-tables)
-<br/>
-<br/>
-
 ## What is the API?
-The API is a set of properties, functions, and classes that provide scripting functionality. It acts as a bridge between Java and Kotlin, caching interpreted listeners that events will be posted to. 
 
-The rest of this section will elaborate on the specific functionality that the API provides for scripts.
-<br/>
-<br/>
-<br/>
+The API is a set of properties, functions, and classes that provide scripting functionality. It acts as a bridge between the Java engine and Kotlin content.
 
-## Event interception functions
-These kinds of functions listen for events of a specific type. They use event receivers for all functions, which means that they have direct access to all event functions and properties.
+`import api.predef.*` brings common functions and properties into scope, including `on`, `cmd`, `world`, and the `RIGHTS_*` values. Other helpers have their own imports. For example, player and world extensions live in `api.predef.ext`, shop builders in `api.shop.dsl`, and drop tables in `api.drops`.
+
+## Event listeners and matchers
+
+These functions use event receivers, which means that the body has direct access to the event's properties. In a `LoginEvent` handler, `plr` is the player who logged in:
+
 ```kotlin
 import api.predef.*
+import io.luna.game.event.impl.LoginEvent
 
 on(LoginEvent::class) {
-    // We can use 'plr' directly from 'LoginEvent'
-    // In other words, 'this' = 'LoginEvent'
     plr.sendMessage("You have just logged in! Welcome!")
 }
 ```
-<br/>
 
-The main event interception function is `on`. It does not terminate events by default.
+This is a content-script fragment, after its package declaration. A filter adds a condition:
+
 ```kotlin
-import api.predef.*
-
-// Event will continue traversing!
-on(CommandEvent::class) {
-    plr.sendMessage("Command entered was $name!")
-}
+on(LoginEvent::class)
+    .filter { plr.rights >= RIGHTS_DEV }
+    .then { plr.sendMessage("Developer account logged in.") }
 ```
-<br/>
 
-To terminate events explicitly, use `this.terminate()`
-```kotlin
-import api.predef.*
+For events with dedicated matchers, helpers such as `cmd("wikiguide")` or `npc2(551)` look up handlers by a key rather than checking every possible handler. The current matcher stores a list for each key, so several registrations for the same key all run in registration order. Avoid accidental duplicate handlers, particularly ones that give items or start actions.
 
-on(CommandEvent::class) {
-    plr.sendMessage("Command entered was $name!")
-    terminate() // Event will stop traversing!
-}
-```
-<br/>
-
-Implicit terminations happen when `on.filter` or optimized `Matcher` functions are used.
-```kotlin
-import api.predef.*
-
-on(WidgetFirstItemClickEvent::class)
-    .filter { widgetId == 5068 }
-    .then { ... } // Run and terminate event if condition is satisfied
-
-// Optimized matcher functions
-cmd("mypos", RIGHTS_DEV) { ... }
-
-button(4100) { ... }
-```
-<br/>
-
-However, streamlined filtering that **does not** terminate the event is still possible through `on.condition`.
-```kotlin
-import api.predef.*
-
-// Does not terminate the event.
-on(WidgetFirstItemClickEvent::class)
-    .condition { widgetId == 5068 }
-    .then { ... }
-```
-<br/>
-
-Please keep in mind that keys can only be matched to one event listener. Subsequent match attempts with the same key will throw `DuplicateMatchException`.
-```kotlin
-import api.predef.*
-
-// A DuplicateMatchException will be thrown here!!
-button(1) { doSomething() }
-
-button(1) { doSomethingElse() }
-```
-This behavior exists so that matches won't be 'silently' overwritten by future code.  
-<br/>
-
-For more information, see the `api.event` package.
-<br/>
-<br/>
-<br/>
-
-## Helper properties & functions
-Helper properties and functions are available to every script by declaring `import api.predef.*`.
-  
-For more information, see the `api.predef` package.
-<br/>
-<br/>
-<br/>
+Neither a filter nor a successful match terminates event traversal. See [Events](Events) for priorities, controller checks, and threading. The current declarations are in [`EventPredef.kt`](https://github.com/luna-rs/luna/blob/master/src/main/kotlin/api/api/predef/EventPredef.kt), [`InterceptFilter.kt`](https://github.com/luna-rs/luna/blob/master/src/main/kotlin/api/api/event/dsl/InterceptFilter.kt), and [`Matcher.kt`](https://github.com/luna-rs/luna/blob/master/src/main/kotlin/api/api/event/Matcher.kt).
 
 ## Attribute delegates
-Attributes are temporary (transient) or permanent (persistent) values assigned to players. Delegates allow us to access attributes as if they were properties.
-  
-The syntax for using them is as follows
+
+Attributes are temporary (transient) or permanent (persistent) values assigned to a player or another object that supports attributes. Delegates allow us to access attributes as if they were properties.
+
+Put shared declarations in a supporting `.kt` file. For example:
+
 ```kotlin
-var Player.myAttribute by Attr<Int>("my_attribute")
+package game.content.wikiGuide
 
-fun example(plr: Player) {
-    plr.myAttribute = rand(1, 10)
-    plr.sendMessage("my_attribute value is ${plr.myAttribute}")
-}
-```
-<br/>
+import api.attr.*
+import io.luna.game.model.mob.Player
 
-A delegate also exists for creating compact attribute timers.
-```kotlin
-var Player.myTimer by Stopwatch("my_timer")
+var Player.guideVisits by Attr.int().persist("wiki_guide_visits")
+val Player.guideDelay by Attr.timeSource()
 
-fun example(plr: Player) {
-    // Satisfied if uninitialized or time since last reset > 2000ms
-    if(plr.myTimer > 2000) {
-        plr.sendMessage("someFunction can only be called once every 2000ms")
-
-        // Reset the timer
-        plr.myTimer = -1
+fun visitGuide(player: Player) {
+    if (player.guideDelay.ready(3)) {
+        player.guideVisits++
+        player.sendMessage("Guide visits: ${player.guideVisits}")
     }
 }
 ```
-<br/>
-<br/>
+
+`Attr.int()` starts at zero. `persist(...)` gives that attribute a save key; without it, the value is temporary. Persistent keys must be unique, lowercase, nonempty, and contain neither whitespace nor `@`. Saving also depends on the configured player serializer; a passive serializer doesn't save characters.
+
+`Attr.timeSource()` creates a per-player cooldown. `ready(3)` succeeds immediately for a new timer, then resets and starts it when it succeeds. Further calls need three game ticks to pass. This measures game ticks, not milliseconds. It replaces the old wiki's `Stopwatch("key")` example.
+
+See [`Attr`](https://github.com/luna-rs/luna/blob/master/src/main/kotlin/api/api/attr/Attr.kt), [`AttributeDelegate`](https://github.com/luna-rs/luna/blob/master/src/main/kotlin/api/api/attr/AttributeDelegate.kt), and [`TimeSource`](https://github.com/luna-rs/luna/blob/master/src/main/java/io/luna/game/action/TimeSource.java).
 
 ## Shop building
-The `api.shop` package uses receiver functions to create a compact and elegant DSL for building shops.
-<br/>
 
-A simple shop declaration with no items or open listeners looks like
-```kotlin
-shop {
-    name = "Test Shop"
-    buy = BuyPolicy.NONE // Shop won't buy any player's items
-    restock = RestockPolicy.SLOW // Items will restock very slow
-    currency = Currency.COINS // Takes coins 
-}
-```
-<br/>
+The shop API uses receiver functions to keep a shop declaration compact. The current entry point is `ShopHandler.create`:
 
-We can stock shops with items by using `sell`
 ```kotlin
-shop("Test Store") {
+import api.shop.dsl.ShopHandler
+import io.luna.game.model.item.shop.BuyPolicy
+import io.luna.game.model.item.shop.Currency
+import io.luna.game.model.item.shop.RestockPolicy
+
+ShopHandler.create("Test Store") {
     buy = BuyPolicy.NONE
     restock = RestockPolicy.SLOW
     currency = Currency.COINS
 
     sell {
-        "Abyssal whip" x 10
-        "Dragon scimitar" x 15
-
-        noted {
-             "Lobster" x 500
-        }    
-        ...
+        "Hammer" x 10
+        noted { "Lobster" x 50 }
     }
 }
 ```
-<br/>
 
-And finally, we can add some event listeners using `open`. The properties inside are forwarded to optimized `Matcher` functions (and have the same names).
+This fragment belongs in a content script. `buy` controls which items the shop buys from players; `sell` lists the shop's initial stock. The item names must match loaded definitions. The builder registers the shop when its block finishes.
+
+To open a shop from an interaction, add an `open` block. Its properties are lists, so the syntax is `npc2 += npcId`, using the actual NPC ID for your shop. Check that the chosen NPC option is the one the client displays. Don't copy an existing shop's opening handler unless you mean to add another handler for that interaction.
+
+See the real [`Varrock Swordshop`](https://github.com/luna-rs/luna/blob/master/src/main/kotlin/game/game/npc/spawn/varrock/shopKeeper.kts) for a complete declaration, and [`ShopReceiver`](https://github.com/luna-rs/luna/blob/master/src/main/kotlin/api/api/shop/dsl/ShopReceiver.kt) for the available settings.
+
+## Drop tables
+
+Drop tables describe possible item rewards and their chances. Luna uses them for NPC drops and content such as the crystal chest. The old `lootTable`, `rarity`, and `pick` examples have been replaced by the current `api.drops` API.
+
+For a small table:
+
 ```kotlin
-shop("Test Store") {
-    buy = BuyPolicy.NONE
-    restock = RestockPolicy.SLOW
-    currency = Currency.COINS
+import api.drops.DropTableHandler
+import api.predef.*
+import api.predef.ext.of
 
-    sell {
-        "Abyssal whip" x 10
-        "Dragon scimitar" x 15
-
-        noted {
-             "Lobster" x 500
-        }    
-        ...
-    }
-    
-    open {
-        // NPC(520) second click opens this shop
-        npc2 = 520
-
-        // Object(2772) first click opens this shop
-        object1 = 2772
-    }
+val rewardTable = DropTableHandler.createSimple {
+    "Coins" x 10 chance ALWAYS
+    "Hammer" x 1 chance (1 of 2)
 }
 ```
-<br/>
-For more complex shop opening logic, an explicit event listener can be declared instead.
-<br/>
-<br/>
-<br/>
 
-## Loot tables
-Loot tables are the equivalent to Runescape drop tables. These are used for a variety of things including
-* Treasure trails
-* NPC drops
-* Barrows
-* Crystal chest
-<br/>
+`x` supplies the quantity, and `chance` supplies the odds. `1 of 2` means one in two. This table always includes the coins when rolled, and may include the hammer. `noted { ... }` is available inside the item block for items that have a noted version.
 
-To create a loot table, use `lootTable`. A basic table looks like so
-```kotlin
-lootTable {
-    rarity(COMMON) { // Use 'rarity' blocks to begin listing items
-        "Tinderbox" x 1
-        "Hammer" x 1 // Then list item names (or identifiers) and amounts
-    }
+`rewardTable.roll(plr, null)` returns the rolled items, with the player as the reward recipient's context and no source entity. It doesn't put them in the player's inventory. The content awarding a reward must handle inventory space and delivery itself.
 
-    rarity(VERY_RARE) {
-        "Abyssal whip" x 1
-        "Coins" x 100_000..200_000
-        "Death rune" x 1000..2000
-    }
-}
-```
-<br/>
+A simple table returns all always-dropped entries plus at most one selected probabilistic entry. Use a merged table when you need several tables rolled together. See [`DropTable`](https://github.com/luna-rs/luna/blob/master/src/main/kotlin/api/api/drops/DropTable.kt), [`DropTableHandler`](https://github.com/luna-rs/luna/blob/master/src/main/kotlin/api/api/drops/DropTableHandler.kt), and the existing [`CrystalChestDropTable`](https://github.com/luna-rs/luna/blob/master/src/main/kotlin/game/game/content/crystalChest/CrystalChestDropTable.kt) for more involved examples.
 
-To add noted items, use `noted` blocks
-```kotlin
-lootTable {
-    rarity(COMMON) {
-        "Tinderbox" x 1
-        "Hammer" x 1
-    }
-
-    rarity(UNCOMMON) {
-        "Rune kiteshield" x 1..3
-        "Dragon dagger" x 1..2
-    }
-
-    rarity(VERY_RARE) {
-        "Abyssal whip" x 1
-        "Coins" x 100_000..200_000
-        "Death rune" x 1000..2000
-
-        // Noted block makes items noted, with underlying rarity
-        noted {
-            "Iron ore" x 25..50
-            "Gold ore" x 5..10
-        }
-    }
-}
-```
-<br/>
-
-To select items from a loot table, use `pick` and `pickAll`.
-```kotlin
-val myLootTable = ... ;
-
-on(ServerLaunchEvent::class) {
-    // 'pick' rolls on a single random item
-    println(myLootTable.pick()?.itemDef?.name)
-    
-    // 'pickAll' rolls on ALL items
-    for(item in myLootTable.pickAll()) {
-        println(item.itemDef.name)
-    }
-}
-```
-<br/>
-
-For more information, see the `api.item` package.
 ***
-[Continue to next section.](https://github.com/luna-rs/luna/wiki/simple-plugin-Example)
+[Continue to a complete plugin example.](Simple-Plugin-Example)

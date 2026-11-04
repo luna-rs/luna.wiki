@@ -1,33 +1,33 @@
-## Introduction
-This section will cover initial IDE configuration and setup for Intellij IDEA.
-* [Importing the project](#importing-the-project)
-* [Implicit predef import](#implicit-predef-import)
-<br/>
+This section covers opening Luna in an IDE. It's optional: the commands on [Gradle Setup](Gradle-Setup) work without one.
 
 ## Importing the project
-When importing the project into Intellij, ensure that you create it as a Maven project. The settings should look like this
 
-![](https://i.imgur.com/1WeDJpv.png)
+Open the repository root, or its `build.gradle.kts`, as a **Gradle** project. Use the project's Gradle wrapper and select **JDK 21** for both the project SDK and Gradle JVM. Let the initial Gradle import finish before trying to run anything.
 
-Once you've confirmed that, you can proceed with the default settings as normal. After you've imported the project the following folders should all have special icons
+The project uses Java and Kotlin. The Kotlin source roots configured by the build are:
 
-* `./plugins`
-* `./src/main/java`
-* `./src/main/resources/`
-* `./src/test/java/`
-* `./src/test/resources/`
+* `src/main/java`
+* `src/main/kotlin/api`
+* `src/main/kotlin/engine`
+* `src/main/kotlin/game`
 
-Build the project and the excluded output folder should appear. 
-<br/>
-<br/>
+The extra package directory beneath each Kotlin root is intentional. For example, the `game` source root contains a `game` package directory. Let Gradle import these settings instead of marking a different root by hand.
 
-## Implicit predef import
+The old Maven import instructions don't apply to the current build.
 
-In `File -> Settings`, navigate to `Editor -> Code Style -> Kotlin`. Select the desired scheme ('Project' is recommended) to edit the settings for and click on `Imports`. Make it look like this
+## Building and running
 
-![](https://i.imgur.com/Ms0mhHk.png)
+Use the root project's `build` task to build and test, or its `run` task to launch the server. The main class is `io.luna.Luna`.
 
-This will make it so that import api.predef.* is always imported.
+If you create an application run configuration yourself, set its working directory to the repository root. The server reads `data/luna.jsonc`, the cache, and the other data files relative to that directory. A run configuration pointing at a source or output folder will fail to find them.
+
+## Kotlin imports
+
+Examples in this wiki include their imports. You don't need a special IDE setting to make them work. Many existing scripts use `api.predef.*`, while extension functions are in `api.predef.ext.*` and individual API types may need their own imports.
+
+See [Plugin Structure](Plugin-Structure) before adding a new script. The current system compiles scripts with the rest of the project, so an IDE error is often also a build error.
+
+Source: [build.gradle.kts](https://github.com/luna-rs/luna/blob/master/build.gradle.kts).
 
 ***
-[Continue to next section.](https://github.com/luna-rs/luna/wiki/RSA)
+[Return to Gradle setup.](Gradle-Setup)

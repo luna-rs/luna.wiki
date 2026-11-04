@@ -1,54 +1,54 @@
-## Introduction
-This section will explain what plugins are and how they're structured.
-* [What is a plugin?](#what-is-a-plugin)
-* [Script dependency (.kt)](#script-dependency-kt)
-* [Script (.kts)](#script-kts)
-* [Metadata (.toml)](#metadata-toml)
-<br/>
-
 ## What is a plugin?
-A plugin is a group of files contained within a single folder that make up a specific piece of content. Plugins are designed to be toggled on and off within the plugin GUI whenever desired; for instance, turning on a "Double XP" plugin during a double xp weekend (and turning it off once the weekend ends).
 
-Plugins are made up of a few different files
-* Script dependencies (.kt files)
-* Scripts (.kts files)
-* Metadata (.toml file)
-<br/>
+A plugin is a group of files contained within a package tree that make up a specific piece of content. It contains an information script, content scripts, and any supporting Kotlin classes.
 
-## Script dependency (.kt)
-A script dependency is a _compiled_ .kt file that one or more scripts depend on. Script dependencies can interact with any other compiled Kotlin or Java files in the codebase. Although Java classes **can** retrieve values and functions from script dependencies, they shouldn't because its indicative of bad design. Script dependency class names follow Java class naming conventions.
-<br/>
-<br/>
+The current project uses these source roots:
 
-## Script (.kts)
-A script is an _interpreted_ .kts file that nothing depends on. It can access all script dependencies and Java files in the codebase. Every script file must have `import api.predef.*` as the topmost declaration in order to have all scripting functionality within local scope.
+| Folder | What belongs here |
+| --- | --- |
+| `src/main/java` | Java engine code. |
+| `src/main/kotlin/api` | Kotlin APIs and helpers used by content. |
+| `src/main/kotlin/engine` | Engine-side Kotlin scripts and supporting code. |
+| `src/main/kotlin/game` | Gameplay plugins and their supporting code. |
 
-Scripts **can** have class declarations, but they will only be visible to members in the file they're declared in. The file names follow _camelCase_ naming conventions.
+The extra package directory is intentional. For example, package `game.content.wikiGuide` belongs in `src/main/kotlin/game/game/content/wikiGuide/`, because `src/main/kotlin/game` is the source root. These roots are configured in [`build.gradle.kts`](https://github.com/luna-rs/luna/blob/master/build.gradle.kts).
 
-Warning: Scripts **cannot** declare top level values with `private` or interpretation will fail when the value is accessed. To minimize potential errors, **nothing** should be declared with `private` inside scripts.
+## Supporting code (.kt)
 
-Also please note that only code within listeners is executed on the game thread. For that reason, all initialization logic should be within a `ServerLaunchEvent`.
+A `.kt` file contains ordinary compiled Kotlin classes, objects, properties, or functions. Use one when several scripts need to share code, or when a behavior deserves its own class.
+
+Supporting code can call other Kotlin and Java code in the project. Keep the engine and content responsibilities clear rather than making engine code depend on the details of one gameplay plugin.
+
+## Content scripts (.kts)
+
+A `.kts` file contains the declarations that set up the plugin, such as event handlers and shops. Luna compiles these scripts during the Gradle build. They aren't read and interpreted from a loose `plugins` folder when the server starts.
+
+Put a package declaration at the top, then import the APIs you use. `import api.predef.*` provides common functions such as `on` and `cmd`, but it doesn't automatically import every event, extension, or builder in the project.
+
+Code at the top level runs when Luna constructs the compiled script during startup. A listener's body runs later when its event occurs. Put world initialization that needs the started world inside a `ServerLaunchEvent` handler. Use `ServerReadyEvent` when it must run after all launch handlers and their startup tasks have finished.
+
+Current imports for those events are:
 
 ```kotlin
-import api.predef.*
-
-// Do this!
-on(ServerLaunchEvent::class) {
-    world.addNpc(id = 1, x = 3200, y = 3200)
-}
-
-// Don't do this...
-world.addNpc(id = 1, x = 3200, y = 3200)
+import io.luna.game.event.impl.ServerStateChangedEvent.ServerLaunchEvent
+import io.luna.game.event.impl.ServerStateChangedEvent.ServerReadyEvent
 ```
-<br/>
 
-## Metadata (.toml)
-Metadata is a parsed .toml file simply named "plugin." It contains a few placeholders for entering data about the plugin
-* _Name_: The name of the plugin 
-* _Description_: What does the plugin do?
-* _Version_: The version of Luna this plugin is compatible with.
-* _Authors_: Who wrote this plugin?
+## Information script (info.plugin.kts)
 
-All plugins **must** have a metadata file or they won't be loaded.
+Every plugin needs `info.plugin.kts` in its top-level package. It calls `plugin { ... }` to supply a name and description. Version and authors can also be supplied. See the [small complete example](Simple-Plugin-Example).
+
+Regular scripts in that package and its subpackages belong to the plugin. Don't place another `info.plugin.kts` inside an existing plugin's package tree: nested plugins are rejected. There is no `plugin.toml` requirement in the current loader.
+
+## How Luna loads it
+
+[`PluginBootstrap`](https://github.com/luna-rs/luna/blob/master/src/main/java/io/luna/game/plugin/PluginBootstrap.java) scans the compiled classpath for Kotlin script classes. It finds the information scripts, validates package ownership, constructs each information script to collect its metadata, then constructs that plugin's content scripts.
+
+Calls to `on`, `cmd`, and the other registration functions collect listeners during that construction. The bootstrap attaches each listener to its owning script and installs the event pipelines. [`PluginManager`](https://github.com/luna-rs/luna/blob/master/src/main/java/io/luna/game/plugin/PluginManager.java) then uses those pipelines when events are posted.
+
+[`GameService`](https://github.com/luna-rs/luna/blob/master/src/main/java/io/luna/game/GameService.java) runs plugin loading as part of game-thread startup, before the world launches and before players can log in. The current startup path loads the discovered plugins; the old plugin GUI instructions don't describe this path.
+
+After changing a script or a `.kt` class, stop the server, build with the wrapper, then start it again. [Gradle Setup](Gradle-Setup) covers those commands.
+
 ***
-[Continue to next section.](https://github.com/luna-rs/luna/wiki/Plugin-API)
+[Continue to the plugin API.](Plugin-API)
