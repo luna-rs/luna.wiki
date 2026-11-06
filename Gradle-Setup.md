@@ -105,7 +105,7 @@ The number of seconds is an example. Wait for the actual `Luna is now online` me
 
 ## 7. Connect and stop
 
-Follow [Client Configuration](Client-Configuration) to point a compatible client at this server. For a client running on the same computer, the address is normally `127.0.0.1`; use the configured game port and matching RSA public key. The public beta client's normal endpoint connects to the public world, so it doesn't automatically connect to your new local server.
+Follow [Client Configuration](Client-Configuration) to point a compatible client at this server. For a client running on the same computer, the address is normally `127.0.0.1`; use the configured game port and matching RSA public key. Luna's public client normally connects to the permanent public world, so it doesn't automatically connect to your new local server.
 
 On a successful login, the current login script sends `Welcome to Luna.` New players start near the configured starting position. Automatic bots won't appear while `base_online_count` is `0`.
 

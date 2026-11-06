@@ -1,6 +1,10 @@
 Welcome to the wiki! Here, you can learn how to get Luna running, write gameplay plugins, and understand the bots that share its world.
 
-Luna is a revision 377 RuneScape game server written in Java and Kotlin. Autonomous player bots train, trade, fight, and progress alongside human players. Start with setup, then work through the systems in the order below.
+Luna is a permanent revision 377 RuneScape world where everyone is welcome to play and progress. Enjoy faithful classic gameplay with limited changes, **5× XP**, a standard economy with restricted item spawning, and **no character wipes**. Autonomous player bots train, trade, fight, and progress alongside human players.
+
+[Download the Windows launcher](https://github.com/luna-rs/luna-client/releases/download/v0.5.0-alpha/luna-launcher.exe) or [play in your desktop browser](https://luna-rs.github.io/luna-client/). Luna is actively developed, and your feedback and bug reports help improve the world as you play. **HiveScape** will be the home for our custom content and “what if?” ideas.
+
+The server is written in Java and Kotlin. To run your own world or contribute, start with setup, then work through the systems in the order below.
 
 ## Getting started
 
