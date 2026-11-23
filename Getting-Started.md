@@ -1,4 +1,4 @@
-Run the open-source server and connect a client on the same computer. You’ll need Git, **JDK 21**, internet access for the first build, and your own compatible **revision 377 cache**. The repository includes the Gradle wrapper.
+Run the open-source server and connect a client on the same computer. You’ll need Git, **JDK 21**, internet access for the first build, and your own compatible **revision 377 cache**. You can find the reccommended cache for luna [here](https://github.com/luna-rs/luna-client/releases) or on [OpenRS2](https://archive.openrs2.org/caches). The repository includes the Gradle wrapper.
 
 ## 1. Clone the server
 
