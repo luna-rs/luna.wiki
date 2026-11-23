@@ -1,76 +1,22 @@
-The server runs the game. The client gives you a window into it and sends your clicks back to the server. Start the server first using [Gradle setup](Gradle-Setup), then set up a client to connect to your own world.
+Use the [public Luna client source](https://github.com/luna-rs/luna-client) with the server you started in [Run Luna locally](Getting-Started). Its default profile connects to `127.0.0.1:43594`. The Luna 2006 website provides the player downloads for the hosted game. [Luna 2006](https://luna2006.rs/)
 
-## Get the current client
+## Desktop
 
-The maintained desktop and browser clients share the [luna-rs/luna-client](https://github.com/luna-rs/luna-client) repository. The public launcher and [browser page](https://luna-rs.github.io/luna-client/) are for playing the hosted Luna world. To work on your own local server, use a client with your own connection settings.
-
-For a desktop development build, install JDK 21 and run:
-
-```text
-git clone https://github.com/luna-rs/luna-client.git
-cd luna-client
-```
-
-Check the connection and RSA settings below before building; the default host and port already target a local server. The current client build checks for two complete settings profiles, but only `client.properties` is tracked in Git. For a local setup, copy that file to the second profile before building. Both profiles will then point at your local world.
-
-Windows PowerShell:
+Clone the client into a separate folder. Use JDK 21 and a ZIP containing the same six cache stores you used for the server. The ZIP may contain a folder around the stores.
 
 ```powershell
-Copy-Item -LiteralPath client.properties -Destination 'client (2).properties'
-.\gradlew.bat jar
+git clone https://github.com/luna-rs/luna-client.git
+cd luna-client
+.\gradlew.bat jar verifyClientJar "-PcacheZip=C:/path/to/cache.zip"
 java -jar build/libs/luna-dev.jar
 ```
 
-Linux/macOS:
+On Linux and macOS, use `./gradlew` and replace the example ZIP path. Keep the server running in its own terminal.
 
-```sh
-cp client.properties 'client (2).properties'
-./gradlew jar
-java -jar build/libs/luna-dev.jar
-```
+The client reads `client.properties` in its checkout when launched there. Change `connectHost` and `connectPort` if you changed the server endpoint. Keep `portOffset=0` for the local setup. If you generated your own server key, update `rsaModulus` and `rsaExponent` from the matching public key. [RSA setup](RSA)
 
-These commands run in the **client** repository. The server's `run` task runs in the **server** repository. Keep the server running in its own terminal while you launch the client.
+The client keeps its own cache in `${user.home}/luna/cache` by default. To keep a test client’s cache separate from an existing installation, set `cacheDirectory` to a dedicated path ending in `luna/cache` before building. [Client build and configuration](https://github.com/luna-rs/luna-client#local-development)
 
-## Connection settings
+## Browser
 
-Edit the client's root `client.properties`. The default local connection is:
-
-```properties
-connectHost=127.0.0.1
-connectPort=43594
-portOffset=0
-rsaEnabled=true
-```
-
-`connectHost` is the address of the machine running your server. `127.0.0.1` means this machine. The effective TCP port is `connectPort + portOffset`; it must match `game.port` in the server's `data/luna.jsonc`.
-
-The `rsaModulus` and `rsaExponent` values are the server's **public** RSA values. If you change the server's keys, update these too. See [RSA](RSA) for the exact files and format.
-
-Restart the client after changing settings. When running the JAR from `build/libs` in a source checkout, it finds the root properties file in that checkout. A standalone JAR uses the properties file beside it, or its bundled defaults if that file is absent. See [ClientConfiguration](https://github.com/luna-rs/luna-client/blob/master/src/luna/ClientConfiguration.java) for the selection rules.
-
-## Client cache
-
-The desktop client uses `${user.home}/luna/cache` by default. For example, this is `C:\Users\yourname\luna\cache` on Windows. Its packaged bootstrap supplies the six core cache stores. The server has a separate copy in `data/game/cache`; setting up one does not set up the other.
-
-Use a matching cache on both sides. If you are installing a cache manually, copy `main_file_cache.dat` and `main_file_cache.idx0` through `idx4` into the configured cache folder. Avoid an extra nested `cache/cache` directory. See [Downloads](Downloads).
-
-## Browser clients are optional
-
-You do not need Node.js, a website, or a WebSocket listener to run the server with a desktop client.
-
-For browser development, follow the client's [deployment guide](https://github.com/luna-rs/luna-client/blob/master/docs/DEPLOYMENT.md). Browser builds additionally use Node.js 24 and npm. A browser needs a WebSocket endpoint; it cannot connect directly to the desktop TCP port.
-
-Luna can supply a native WebSocket listener through `game.websocket` in `data/luna.jsonc`. It is disabled by default. It serves the same world as desktop TCP, on a different port. Allow the preview website's exact origin, then point the client's `websocketUrl` at that listener. Public HTTPS websites require a `wss://` endpoint through a TLS proxy. The [server transport documentation](https://github.com/luna-rs/luna/blob/master/src/main/java/io/luna/net/websocket/package-info.java) explains those settings.
-
-## If the client cannot log in
-
-* Wait for the server's `Luna is now online on port ...` message.
-* Check the host and effective port against the server settings.
-* If you changed RSA keys, check the public values in the client against the matching server key pair.
-* Check that client and server use compatible revision 377 caches and protocol code.
-* For a remote server, check its firewall and network access. For a local server, start with `127.0.0.1`.
-
-Source: [client settings](https://github.com/luna-rs/luna-client/blob/master/client.properties), [client build](https://github.com/luna-rs/luna-client/blob/master/build.gradle), and [server login decoder](https://github.com/luna-rs/luna/blob/master/src/main/java/io/luna/net/msg/login/LoginDecoder.java).
-
----
-[Continue to the event system.](Events)
+Follow the client repository’s browser build and local preview instructions. The default preview listens on `127.0.0.1:8090` and bridges `/game` to the server’s desktop TCP listener. For the server’s optional native WebSocket listener and HTTPS hosting, see [Server settings](Server-Configuration#browser-transport). [Client browser setup](https://github.com/luna-rs/luna-client#browser-client)

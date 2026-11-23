@@ -1,15 +1,15 @@
-This section will explain how to begin writing Kotlin plugins. If you haven't read [Events](Events) yet, start there. Events describe what happened; plugins supply the code that responds.
+Gameplay plugins are Kotlin scripts compiled with the server. Start with a working [local world](Getting-Started), then try [the command example](Simple-Plugin-Example).
 
-Read these pages in order:
+## Where to make a change
 
-1. [Introduction](Introduction) explains the basic idea and why Luna uses Kotlin.
-2. [Plugin Structure](Plugin-Structure) explains the source folders, scripts, and metadata.
-3. [Plugin API](Plugin-API) covers listeners, attributes, shops, and drop tables.
-4. [Simple Plugin Example](Simple-Plugin-Example) walks through a complete small plugin.
+| Path | What belongs there |
+| --- | --- |
+| `src/main/kotlin/game/game/` | Gameplay such as skills, quests, NPC interactions, and commands. |
+| `src/main/kotlin/engine/engine/` | Shared server behavior and engine scripts. |
+| `src/main/kotlin/api/api/` | Kotlin APIs used by scripts. |
+| `src/main/java/io/luna/` | Java engine, game objects, networking, and persistence. |
+| `data/` | Server settings, definitions, and spawn data. |
 
-[Plugin Warnings & Errors](Plugin-Warnings-&-Errors) covers common problems when adding your own content.
+For a change to existing gameplay, find its plugin and follow the nearest working example. Use `.kt` for shared classes and helpers, `.kts` to register handlers, and one `info.plugin.kts` per plugin package tree. Recompile and restart to pick up script changes. [Plugin structure](Plugin-Structure)
 
-The scripts are compiled by Gradle along with the rest of the project. Make your changes, stop the running server, build, and start it again. You don't need a separate Kotlin installation or a plugin download step.
-
-***
-[Continue to the introduction.](Introduction)
+See [Events](Events) for handler order, [Plugin API](Plugin-API) for common helpers, and [Plugin troubleshooting](Plugin-Warnings-&-Errors) if your script fails to load. [Contribution guide](https://github.com/luna-rs/luna/blob/master/CONTRIBUTING.md)
