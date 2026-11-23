@@ -1,8 +1,8 @@
-Luna is an open-source Java and Kotlin game server for RuneScape revision 377. It recreates 2006-era gameplay with autonomous players that train, trade, and fight in the same world as human players.
+Luna is an open-source Java and Kotlin game server for RuneScape revision 377. It recreates 2006-era gameplay with autonomous player bots that train, trade, and fight alongside human players.
 
-**Want to play Luna 2006?** Visit the [Luna 2006 website](https://luna2006.rs/) for browser play and desktop downloads.
+**Want to try it out live? Play Luna 2006 [here](https://luna2006.rs/).**
 
-**Want to run or change the server?** Start here.
+**Want to create your own world?** Start here.
 
 - [Run Luna locally](Getting-Started) covers Java, the cache, server startup, and your first connection.
 - [Server settings](Server-Configuration) covers local accounts, saves, bot population, and optional browser transport.
