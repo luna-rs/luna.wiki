@@ -30,6 +30,8 @@ The public source repositories omit the cache. Keep all six files from the same 
 
 Open `data/luna.jsonc`. For your first run, set `bots.base_online_count` to `0` to skip automatic bot logins and bot navigation generation. Keep `game.serializer` set to `"JsonGameSerializer"` and the desktop listener on `127.0.0.1:43594`. JSON saves work without a database.
 
+Switching to `PRODUCTION`? Check the [Bank PIN key setup](Server-Configuration#bank-pin-key) before you start.
+
 Run one of these commands and wait for `Luna is now online on port 43594`.
 
 - Windows PowerShell — `.\gradlew.bat run`
