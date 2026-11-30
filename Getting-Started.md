@@ -30,7 +30,7 @@ The public source repositories omit the cache. Keep all six files from the same 
 
 Open `data/luna.jsonc`. For your first run, set `bots.base_online_count` to `0` to skip automatic bot logins and bot navigation generation. Keep `game.serializer` set to `"JsonGameSerializer"` and the desktop listener on `127.0.0.1:43594`. JSON saves work without a database.
 
-Switching to `PRODUCTION`? Check the [Bank PIN key setup](Server-Configuration#bank-pin-key) before you start.
+Switching to `PRODUCTION`? Check the [Bank PIN key setup](Security#bank-pin-hashing) before you start.
 
 Run one of these commands and wait for `Luna is now online on port 43594`.
 
@@ -45,6 +45,6 @@ Run one of these commands and wait for `Luna is now online on port 43594`.
 
 - Run `.\gradlew.bat build` on Windows or `./gradlew build` on Linux/macOS to compile, package, and run the checks. Keep the cache in place for tests that load world data.
 - If Java compilation fails, check the JVM reported by the wrapper with `--version`. If Luna can’t find its config or cache, check your working directory and the six filenames.
-- If port `43594` is busy, choose a free `game.port` and change the client’s `connectPort` to match. If login fails, check the address, revision, and [RSA settings](RSA).
+- If port `43594` is busy, choose a free `game.port` and change the client’s `connectPort` to match. If login fails, check the address, revision, and [RSA settings](Security#rsa).
 
 [Build configuration](https://github.com/luna-rs/luna/blob/master/build.gradle.kts) · [Server configuration file](https://github.com/luna-rs/luna/blob/master/data/luna.jsonc)

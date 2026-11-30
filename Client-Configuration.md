@@ -13,7 +13,7 @@ java -jar build/libs/luna-dev.jar
 
 On Linux and macOS, use `./gradlew` and replace the example ZIP path. Keep the server running in its own terminal.
 
-The client reads `client.properties` in its checkout when launched there. Change `connectHost` and `connectPort` if you changed the server endpoint. Keep `portOffset=0` for the local setup. If you generated your own server key, update `rsaModulus` and `rsaExponent` from the matching public key. [RSA setup](RSA)
+The client reads `client.properties` in its checkout when launched there. Change `connectHost` and `connectPort` if you changed the server endpoint. Keep `portOffset=0` for the local setup. If you generated your own server key, update `rsaModulus` and `rsaExponent` from the matching public key. [RSA setup](Security#rsa)
 
 The client keeps its own cache in `${user.home}/luna/cache` by default. To keep a test client’s cache separate from an existing installation, set `cacheDirectory` to a dedicated path ending in `luna/cache` before building. [Client build and configuration](https://github.com/luna-rs/luna-client#local-development)
 

@@ -2,5 +2,6 @@
 - [Run Luna locally](Getting-Started)
   - [Connect a client](Client-Configuration)
   - [Server settings](Server-Configuration)
+- [Security](Security)
 - [Write a Kotlin plugin](Writing-Plugins)
 - [How bots work](Bots)
