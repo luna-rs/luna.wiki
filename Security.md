@@ -27,11 +27,20 @@ Set `game.password_strength` in `data/luna.jsonc`. `DEFAULT` uses a bcrypt cost 
 
 ## IP hashing
 
-IP hashing is pending release in the public server. The following applies to builds that include it.
+Luna records a keyed HMAC-SHA-256 of each player’s last verified login address and uses the same hash for exact-address bans. Equivalent forms of an IP address produce the same hash. The server can still enforce legacy IP bans while you prepare the migration.
 
-Luna stores a keyed HMAC-SHA-256 of each player’s last verified login address and uses the same hash for exact-address bans. Equivalent forms of an IP address produce the same hash. Startup converts legacy addresses in the configured JSON or MySQL save store and in `data/net/blacklisted_addresses.txt` before accepting connections. Older backups may still contain addresses in plaintext.
+### Migrate existing saves and bans
 
-Luna creates a separate 32-byte key in `.config/luna-security/` under the server account’s home directory if the world has no saved hashes. The file is `ip-hash.key` in production and `development-ip-hash.key` in development. Set `LUNA_IP_HASH_KEY_FILE` to the absolute path to the original key when moving a world or switching runtime modes. Save a restricted backup of the key separately from the world data and keep it out of Git. Luna needs the original key to enforce existing IP bans.
+Stop Luna and back up your saves and `data/net/blacklisted_addresses.txt`. Run the migration from the server checkout using the same operating-system account, runtime mode, and IP hashing key as your server.
+
+- Windows PowerShell — `.\gradlew.bat migrateIpAddresses`
+- Linux or macOS — `./gradlew migrateIpAddresses`
+
+The task converts legacy addresses in the JSON or MySQL save store selected in `data/luna.jsonc` and in the IP ban file. Run it again to convert any legacy saves restored from an older backup. To target a world in another directory, add `"-PipMigrationWorldDir=/path/to/world"`. That directory must contain the world’s `data/luna.jsonc`. For MySQL, stop any other Luna process that writes to the same database.
+
+### IP hashing key
+
+Luna creates a separate 32-byte key in `.config/luna-security/` under the server account’s home directory if the world has no saved hashes. The file is `ip-hash.key` in production and `development-ip-hash.key` in development. Set `LUNA_IP_HASH_KEY_FILE` to the absolute path to the original key when moving a world or switching runtime modes. Save a restricted backup of the key separately from the world data and keep it out of Git. Luna needs the original key to match existing hashes.
 
 ## Bank PIN hashing
 
